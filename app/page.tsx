@@ -111,9 +111,10 @@ export default function Home() {
           title="Reviewed against AWS Well-Architected."
           intro={
             <>
-              The review found the budget check lived only in application code, and the app
-              connected to the database as admin. Both are fixed and measured on the live clusters.
-              Every number is copied from <TextLink href={RESULTS_URL}>RESULTS.md</TextLink>.
+              The Well-Architected Review skill of Agent Toolkit found the budget check lived only
+              in application code, and the app connected to the database as admin. Both are fixed
+              and measured on the live clusters. Every number is copied from{" "}
+              <TextLink href={RESULTS_URL}>RESULTS.md</TextLink>.
             </>
           }
         >

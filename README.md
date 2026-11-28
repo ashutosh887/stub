@@ -75,6 +75,16 @@ Agent (x402 / AgentCore)
       → dashboard, incident replay, audit, attribution, NL query
 ```
 
+## Well-Architected review
+
+The Well-Architected Review skill of Agent Toolkit, run from Claude Code against this repo and the
+live AWS account, rated SEC03-BP01 (least privilege) Critical. The overspend check lived only in
+application code, and the app connected to Aurora DSQL as `admin`. Ten writers that skipped the
+check took a $3.00 budget to -$7.00 in 20 of 20 runs. With the `CHECK` constraints and the
+`stub_app` role in place, the same race ends at $0.00 in 20 of 20 runs. The fixes for every finding
+are on [trystub.vercel.app/security](https://trystub.vercel.app/security), and each number, with
+its time, is in [RESULTS.md](./measurements/wa-review/RESULTS.md).
+
 ## How we know it holds
 
 - **[trystub.vercel.app/proof](https://trystub.vercel.app/proof)**: press _Try to break it_ and

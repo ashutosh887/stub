@@ -18,7 +18,7 @@ export const dynamic = "force-static";
 export const metadata = {
   title: "Security review",
   description:
-    "What an AWS Well-Architected review of Stub found, what changed, and every before and after number measured on the live Aurora DSQL clusters.",
+    "What the Well-Architected Review skill of Agent Toolkit found in Stub, what changed, and every before and after number measured on the live Aurora DSQL clusters.",
   alternates: { canonical: "/security" },
 };
 
@@ -91,9 +91,10 @@ export default function Security() {
           title="Security review"
           intro={
             <>
-              An AWS Well-Architected review found that Stub&apos;s budget check lived only in
-              application code, and the app connected to the database as admin. This page lists what
-              changed and every number measured afterwards. Each one is copied from{" "}
+              The Well-Architected Review skill of Agent Toolkit, run from Claude Code against the
+              code and the live AWS account, rated SEC03-BP01 Critical: Stub&apos;s budget check
+              lived only in application code, and the app connected to the database as admin. This
+              page lists what changed and every number measured afterwards. Each one is copied from{" "}
               <TextLink href={RESULTS_URL}>RESULTS.md</TextLink>.
             </>
           }
