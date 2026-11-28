@@ -52,7 +52,6 @@
   "dependencies": {
     "@aws-sdk/dsql-signer": "^3.1178.0",
     "@vercel/oidc-aws-credentials-provider": "^3.3.22",
-    "geist": "^1.9.2",
     "next": "^16.4.6",
     "openai": "^7.65.0",
     "pg": "^8.23.1",

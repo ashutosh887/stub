@@ -136,8 +136,8 @@ export function SpendSimulator({
         <Notice tone="commit">Committed. Two lines booked in the journal.{conflictNote}</Notice>
       )}
       {outcome?.status === "denied" && (
-        <div className="rise flex flex-wrap items-center gap-x-4 gap-y-3 py-1">
-          <Stamp code={reasonLabel(outcome.reason ?? "denied")} delay={0} className="text-sm" />
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-3 py-1">
+          <Stamp code={reasonLabel(outcome.reason ?? "denied")} className="text-sm" />
           <span className="text-sm text-fg-dim">Nothing was paid. The refusal is on record.</span>
         </div>
       )}

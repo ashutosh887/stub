@@ -33,7 +33,7 @@ export const utcStamp = (iso: string) => iso.slice(5, 16).replace("T", " ");
 function Margin({ children, className = "" }: { children?: React.ReactNode; className?: string }) {
   return (
     <div
-      className={`margin-rule min-w-0 border-l-[3px] pl-3 lg:border-l-0 lg:border-r-[3px] lg:pl-0 lg:pr-6 ${className}`}
+      className={`margin-rule min-w-0 border-l pl-3 lg:border-l-0 lg:border-r lg:pl-0 lg:pr-6 ${className}`}
     >
       {children}
     </div>
@@ -162,7 +162,7 @@ export function Notice({
         ? "border-warn text-warn"
         : "border-deny text-deny";
   return (
-    <div role="status" className={`rise border-l-2 bg-surface-2 px-3.5 py-2.5 text-sm ${color}`}>
+    <div role="status" className={`border-l-2 bg-surface-2 px-3.5 py-2.5 text-sm ${color}`}>
       {children}
     </div>
   );

@@ -1,16 +1,21 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/config/seo";
 
+const PAGES: { path: string; priority: number }[] = [
+  { path: "", priority: 1 },
+  { path: "/proof", priority: 0.9 },
+  { path: "/how-it-works", priority: 0.9 },
+  { path: "/security", priority: 0.9 },
+  { path: "/features", priority: 0.8 },
+  { path: "/docs", priority: 0.8 },
+];
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
-  return [
-    { url: SITE_URL, lastModified, changeFrequency: "weekly", priority: 1 },
-    {
-      url: `${SITE_URL}/how-it-works`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    { url: `${SITE_URL}/proof`, lastModified, changeFrequency: "monthly", priority: 0.8 },
-  ];
+  return PAGES.map((page) => ({
+    url: `${SITE_URL}${page.path}`,
+    lastModified,
+    changeFrequency: page.path === "" ? "weekly" : "monthly",
+    priority: page.priority,
+  }));
 }

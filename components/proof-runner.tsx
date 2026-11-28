@@ -69,14 +69,11 @@ export function ProofRunner() {
   return (
     <section
       aria-labelledby="proof-runner"
-      className="overflow-hidden rounded-md border border-line-bright bg-surface shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)]"
+      className="overflow-hidden rounded-lg border border-line bg-ink shadow-sm"
     >
-      <div className="grid gap-6 border-b border-line-bright p-5 sm:p-7 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+      <div className="grid gap-6 border-b border-line bg-surface p-5 sm:p-7 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
         <div className="max-w-xl">
-          <h2
-            id="proof-runner"
-            className="font-display text-[1.9rem] font-medium leading-tight tracking-[-0.02em] text-fg"
-          >
+          <h2 id="proof-runner" className="text-2xl font-semibold tracking-[-0.02em] text-fg">
             Try to break it
           </h2>
           <p className="mt-3 leading-relaxed text-fg-dim">
@@ -99,7 +96,7 @@ export function ProofRunner() {
         <button
           onClick={run}
           disabled={busy}
-          className="w-full shrink-0 rounded-md bg-brand px-6 py-3.5 text-[15px] font-semibold text-ink transition-colors hover:bg-brand-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface disabled:opacity-60 md:w-auto"
+          className="w-full shrink-0 rounded-md bg-brand px-6 py-3.5 text-[15px] font-semibold text-ink transition-colors hover:bg-brand-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-ink disabled:opacity-60 md:w-auto"
         >
           {busy ? "Sending six statements…" : report ? "Send them again" : "Try to break it"}
         </button>
@@ -232,7 +229,7 @@ function PendingRow({
 function ProbeRow({ probe, index }: { probe: ProbeResult; index: number }) {
   const aside =
     probe.outcome === "refused" && probe.sqlstate ? (
-      <Stamp code={probe.sqlstate} delay={index * 0.12} className="text-sm" />
+      <Stamp code={probe.sqlstate} className="text-sm" />
     ) : (
       <span
         className={`tabular inline-block w-fit rounded-md border px-2.5 py-1 text-xs font-semibold ${OUTCOME_TONE[probe.outcome]}`}

@@ -135,7 +135,7 @@ export function IncidentReplay({ scenarios }: { scenarios: Scenario[] }) {
         )}
 
         {result && (
-          <div className="rise mt-8 border-t border-line pt-6">
+          <div className="mt-8 border-t border-line pt-6">
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div>
                 <p className="text-[13px] text-fg-mute">Kept in the budget</p>
@@ -152,7 +152,7 @@ export function IncidentReplay({ scenarios }: { scenarios: Scenario[] }) {
               <Stamp
                 code={`${result.denied + result.failed} refused`}
                 label=""
-                delay={0.2}
+
                 className="text-base"
               />
             </div>

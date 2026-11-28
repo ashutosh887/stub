@@ -102,7 +102,7 @@ export function NlQuery() {
       </div>
 
       {result && (
-        <div className="rise mt-2 border-t border-line pt-5">
+        <div className="mt-2 border-t border-line pt-5">
           <p className="max-w-2xl font-display text-xl leading-snug text-fg">{result.answer}</p>
           <p className="mt-2 text-[13px] text-fg-mute">{result.description}</p>
           {result.rows.length > 0 && result.query.groupBy !== "none" && (

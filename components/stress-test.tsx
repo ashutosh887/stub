@@ -66,7 +66,7 @@ export function StressTest() {
       )}
 
       {result && (
-        <dl className="rise mt-6 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-line pt-5 sm:grid-cols-4">
+        <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-line pt-5 sm:grid-cols-4">
           <Figure
             label="Held"
             tone="commit"
@@ -82,9 +82,7 @@ export function StressTest() {
             <dt className="text-[13px] text-fg-mute">Write conflicts</dt>
             <dd className="mt-1 flex items-center gap-3">
               <span className="tabular text-lg text-fg">{result.conflicts}</span>
-              {result.conflicts > 0 && (
-                <Stamp code="40001" label="" delay={0.1} className="text-xs" />
-              )}
+              {result.conflicts > 0 && <Stamp code="40001" label="" className="text-xs" />}
             </dd>
           </div>
           <Figure

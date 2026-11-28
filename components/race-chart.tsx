@@ -8,7 +8,7 @@ const HEIGHT = 300;
 const PAD = { top: 20, right: 76, bottom: 44, left: 48 };
 const DENY = "var(--color-deny)";
 const COMMIT = "var(--color-commit)";
-const SURFACE = "var(--color-surface)";
+const SURFACE = "var(--color-ink)";
 
 const money = (value: number, cents = true): string => {
   const abs = Math.abs(value).toLocaleString("en-US", {
@@ -263,7 +263,7 @@ export function RaceChart({ race }: { race: RaceSummary }) {
             className="pointer-events-none absolute flex -translate-x-1/2 -translate-y-full flex-col items-center gap-1"
             style={{ left: stampX, top: zero - (narrow ? 14 : 22) }}
           >
-            <Stamp code={stampCode} delay={0.5} className={narrow ? "text-xs" : "text-sm"} />
+            <Stamp code={stampCode} className={narrow ? "text-xs" : "text-sm"} />
             <span className="whitespace-nowrap text-xs text-fg-dim">
               writes {firstRefused.write} to {lastRefused.write}
             </span>
@@ -272,7 +272,7 @@ export function RaceChart({ race }: { race: RaceSummary }) {
 
         {active !== null && (
           <div
-            className="pointer-events-none absolute top-0 z-10 w-[220px] rounded-md border border-line-bright bg-surface-2 px-3 py-2.5 text-xs shadow-[0_20px_40px_-20px_rgba(0,0,0,0.9)]"
+            className="pointer-events-none absolute top-0 z-10 w-[220px] rounded-md border border-line-bright bg-surface-2 px-3 py-2.5 text-xs shadow-md"
             style={{ left: tipLeft }}
             aria-live="polite"
           >

@@ -139,7 +139,7 @@ export function LedgerFeed({ entries }: { entries: FeedEntry[] }) {
 
 function Detail({ entry }: { entry: FeedEntry }) {
   return (
-    <div className="rise grid gap-4 text-xs md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+    <div className="grid gap-4 text-xs md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <dl className="tabular space-y-1.5 break-all text-fg-dim">
         <div>
           <dt className="inline text-fg-mute">prev </dt>

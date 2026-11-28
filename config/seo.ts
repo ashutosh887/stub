@@ -168,9 +168,10 @@ const websiteSchema = {
   about: { "@id": `${SITE_URL}/#software` },
 };
 
-const faqSchema = {
+export const FAQ_SCHEMA = {
+  "@context": "https://schema.org",
   "@type": "FAQPage",
-  "@id": `${SITE_URL}/#faq`,
+  "@id": `${SITE_URL}/docs#faq`,
   mainEntity: FAQS.map((faq) => ({
     "@type": "Question",
     name: faq.question,
@@ -178,19 +179,9 @@ const faqSchema = {
   })),
 };
 
-const breadcrumbSchema = {
-  "@type": "BreadcrumbList",
-  "@id": `${SITE_URL}/#breadcrumb`,
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-    { "@type": "ListItem", position: 2, name: "How it works", item: `${SITE_URL}/how-it-works` },
-    { "@type": "ListItem", position: 3, name: "Proof", item: `${SITE_URL}/proof` },
-  ],
-};
-
 export const STRUCTURED_DATA = {
   "@context": "https://schema.org",
-  "@graph": [authorSchema, softwareSchema, websiteSchema, faqSchema, breadcrumbSchema],
+  "@graph": [authorSchema, softwareSchema, websiteSchema],
 };
 
 export const DEFAULT_METADATA: Metadata = {

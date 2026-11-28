@@ -69,7 +69,7 @@ export function ExactlyOnce() {
       )}
 
       {report && (
-        <div className="rise mt-6 grid border-t border-line sm:grid-cols-2 sm:divide-x sm:divide-line">
+        <div className="mt-6 grid border-t border-line sm:grid-cols-2 sm:divide-x sm:divide-line">
           <Column title="Naive retry" a={report.naive} />
           <Column title="Stub" a={report.stub} />
         </div>
@@ -86,7 +86,7 @@ function Column({ title, a }: { title: string; a: Approach }) {
         {a.invariantsHold ? (
           <span className="text-[13px] text-commit">Paid once, balance held</span>
         ) : (
-          <Stamp code="Paid twice" label="" delay={0.15} className="text-xs" />
+          <Stamp code="Paid twice" label="" className="text-xs" />
         )}
       </div>
       <dl className="mt-3 text-sm">

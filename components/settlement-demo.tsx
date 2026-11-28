@@ -192,7 +192,7 @@ export function SettlementDemo({
           {busy ? "Reserving…" : "Reserve the estimate"}
         </button>
       ) : (
-        <div className="rise rounded-md border border-brand-dim bg-surface p-4">
+        <div className="rounded-md border border-brand-dim bg-surface p-4">
           <div className="flex items-baseline justify-between gap-3">
             <span className="font-display text-lg text-fg">
               Holding <span className="tabular text-warn">${held.heldUsd}</span>

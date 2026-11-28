@@ -66,7 +66,7 @@ export function AuditPanel({ initial }: { initial: Report }) {
                 Chain intact
               </p>
             ) : (
-              <Stamp code="Chain broken" label="" delay={0} className="text-2xl" />
+              <Stamp code="Chain broken" label="" className="text-2xl" />
             )}
             <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-fg-dim">
               {report.ok
@@ -110,7 +110,7 @@ export function AuditPanel({ initial }: { initial: Report }) {
         </div>
 
         {tamper && (
-          <div className="rise mt-6 border-t border-line pt-5">
+          <div className="mt-6 border-t border-line pt-5">
             {tamper.detected ? (
               <>
                 <p className="text-[15px] text-fg-dim">
@@ -127,7 +127,7 @@ export function AuditPanel({ initial }: { initial: Report }) {
                       <Stamp
                         code={p.entryId.slice(0, 8)}
                         label={p.kind.replace(/_/g, " ")}
-                        delay={0.1 + i * 0.12}
+
                         className="text-xs"
                       />
                     </li>

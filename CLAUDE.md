@@ -187,10 +187,15 @@ normalization, CDC→Kinesis live feed.
 - `app/` `components/` `lib/`: Next.js (App Router) multipage console + API routes + server helpers.
   App pages: `/dashboard` (overview), `/incident` (replay), `/settlement` (reserve→pay→settle),
   `/audit` (chain verification + journal export), `/attribution` (chargeback/showback), all sharing
-  the `AppTabs` sub-nav. Marketing pages `/`, `/how-it-works` and `/proof` share `SiteNav` (logo mark +
-  `NpmStatsLink` hover tooltip showing latest npm version + GitHub stars) and `SiteFooter`, and
-  build from `components/site-kit.tsx` (`SiteSection` with its margin column of source files,
-  `Stamp` for a refused SQLSTATE, link and code primitives). Marketing copy cites only numbers in
+  the `AppTabs` sub-nav. Marketing pages `/`, `/features`, `/how-it-works`, `/security`, `/docs` and
+  `/proof` share `SiteNav` (links from `config/nav.ts`, a `MobileMenu` below `md`) and `SiteFooter`
+  (four columns, also from `config/nav.ts`), and build from `components/site-kit.tsx` (`PageHeader`,
+  `Section`, `Sources`, `CompareTable`, `CodeBlock`, `Stamp` for a refused SQLSTATE, link
+  primitives). Page copy that more than one page shows (the three refusals, the review rows grouped
+  by area, the features, the console pages) lives in `config/content.ts`, with source links to the
+  repo and to `RESULTS.md` headings. The theme is light: tokens in `app/globals.css`, IBM Plex Sans
+  and Plex Mono, green only for committed and red only for refused, no entrance animations. The FAQ
+  and its `FAQPage` JSON-LD are on `/docs`. Marketing copy cites only numbers in
   `measurements/wa-review/RESULTS.md`, with no em/en dashes or interpuncts. Every
   route runs through `lib/api.ts` `withRoute` (request id, sanitized errors, admin auth, rate
   limit); page-level gating via `adminPageAllowed`; a visitor without the token gets `components/console-gate.tsx` (the operator sign-in beside two ways in without a token: `/proof` and running the console on local Postgres), and the console pages are `noindex` and out of the sitemap. Auth is enforced when `ADMIN_TOKEN` is set;
@@ -204,7 +209,7 @@ normalization, CDC→Kinesis live feed.
   hides the counter. Below the button, `components/race-chart.tsx` plots the bypass race from
   `measurements/wa-review/dsql-race-{before,after}.json`, imported at build time by `lib/race.ts`,
   which derives every number and sentence from the runs; `app/proof/opengraph-image.tsx` draws the
-  same lines for the share card. Its before/after table copies numbers only from
+  same lines for the share card. The before/after tables on `/` and `/security` copy numbers only from
   `measurements/wa-review/RESULTS.md`.
 - **Branding & SEO** (in `app/`): logo assets (`icon.png`, `apple-icon.png`, `public/logo.png`,
   all derived from one gold-on-ink mark), dynamic `opengraph-image.tsx` + `twitter-image.tsx`

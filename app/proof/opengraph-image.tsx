@@ -7,14 +7,14 @@ export const alt = "Stub proof: the same race took a budget negative before, and
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const INK = "#07090d";
-const FG = "#eef1f5";
-const DIM = "#98a4b2";
-const MUTE = "#5e6a77";
-const LINE = "#1e2630";
-const DENY = "#e5575c";
-const COMMIT = "#46c08a";
-const BRAND = "#e4b363";
+const INK = "#ffffff";
+const FG = "#0f1729";
+const DIM = "#46505f";
+const MUTE = "#646e7e";
+const LINE = "#e2e5ea";
+const DENY = "#c42f2a";
+const COMMIT = "#0a7a52";
+const BRAND = "#0f1729";
 
 const CHART = { width: 480, height: 300, pad: 16 };
 
@@ -64,7 +64,7 @@ export default async function ProofImage() {
         justifyContent: "space-between",
         background: INK,
         padding: "48px 64px",
-        fontFamily: "Georgia, serif",
+        fontFamily: "sans-serif",
       }}
     >
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>

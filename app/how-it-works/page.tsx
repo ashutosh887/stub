@@ -1,96 +1,95 @@
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
-import { GITHUB_URL } from "@/config/seo";
 import {
   CodeBlock,
   Mono,
   NumberedStep,
+  PageHeader,
   PrimaryLink,
   SecondaryLink,
-  SiteSection,
-  TextLink,
+  Section,
+  Sources,
   repoFile,
-  type Citation,
 } from "@/components/site-kit";
+import { REFUSALS } from "@/config/content";
 
 export const dynamic = "force-static";
 
 export const metadata = {
-  title: "How Stub works",
+  title: "How it works",
   description:
     "How Stub keeps one budget for a fleet of AI agents: a double-entry ledger on Aurora DSQL, CHECK constraints that refuse a balance below zero or above its cap, and a database role that cannot rewrite the ledger.",
   alternates: { canonical: "/how-it-works" },
 };
 
-interface Concept {
-  title: string;
-  body: React.ReactNode;
-  cites: Citation[];
-}
+const REFUSAL_DETAIL: Record<string, React.ReactNode> = {
+  "23514": (
+    <>
+      Accounts carry <Mono>CHECK (balance_micro &gt;= 0)</Mono> and{" "}
+      <Mono>CHECK (cap_micro IS NULL OR balance_micro &lt;= cap_micro)</Mono>. The database refuses
+      a write that breaks either one, whoever sends it: the app, a migration script, a hotfix that
+      forgot the check, or the admin. If a refusal reaches Stub&apos;s own spend path, it is
+      recorded as a denial with reason <Mono>db_refused</Mono>. Aurora DSQL adds a constraint to a
+      live table as <Mono>NOT VALID</Mono> and validates it in the background, so there was no
+      downtime.
+    </>
+  ),
+  "42501": (
+    <>
+      The app connects as <Mono>stub_app</Mono>, never as admin. That role can append entries and
+      move balances. It cannot update or delete an entry, create or drop a table, or create an
+      account. It signs in through Vercel OIDC with one-hour sessions and an IAM role allowed only{" "}
+      <Mono>dsql:DbConnect</Mono>, so no AWS key is stored anywhere.
+    </>
+  ),
+  "40001": (
+    <>
+      Every spend updates the same balance row, so two agents spending the same dollars collide.
+      Aurora DSQL&apos;s optimistic concurrency control commits one and returns 40001 to the other,
+      in the same Region or across two. Stub retries the loser against the fresh balance, or records
+      a denial. Concurrency control decides the order of the writes. The CHECK decides whether each
+      one is affordable.
+    </>
+  ),
+};
 
-const CONCEPTS: Concept[] = [
+const TABLES = [
   {
-    title: "One budget for the whole fleet",
-    body: "You set one company-wide budget and split it into teams and agents. A spend is bound by the tightest cap on its chain: agent, then team, then org. Every ancestor balance moves in the same transaction, before any money does.",
-    cites: [repoFile("core/ledger.ts")],
+    name: "accounts",
+    body: "Budgets from org to team to agent, and vendors. Each has a balance, an optional cap and an optional velocity limit.",
   },
   {
-    title: "Every spend is double entry",
-    body: "A spend debits the agent's budget and credits the vendor in one atomic transaction. Entries are append-only and each carries the hash of the one before it, so the table is its own tamper-evident audit log.",
-    cites: [repoFile("core/hash.ts"), repoFile("core/audit.ts")],
+    name: "entries",
+    body: "Append-only double-entry lines with a JSON receipt, attribution columns and the hash of the previous entry.",
   },
   {
-    title: "Two agents, one dollar: 40001",
-    body: "When two agents race for the same balance, Aurora DSQL's optimistic concurrency control commits one and returns SQLSTATE 40001 to the other. Stub retries the loser against the fresh balance or records a denial. There is no moment when an overspend is briefly real, in either Region.",
-    cites: [repoFile("core/ledger.ts"), repoFile("test/live/cross-region.test.ts")],
+    name: "reservations",
+    body: "Holds for payments that can't be undone, moving from held to settled or released exactly once.",
   },
   {
-    title: "Below zero or over the cap: 23514",
-    body: (
-      <>
-        Accounts carry <Mono>CHECK (balance_micro &gt;= 0)</Mono> and{" "}
-        <Mono>CHECK (cap_micro IS NULL OR balance_micro &lt;= cap_micro)</Mono>. Every shard of a
-        sharded balance carries the first one. The cap covers the sum of the shards, which a check
-        on one row cannot see. The database answers a write that breaks either constraint with
-        SQLSTATE 23514, whoever sends it: the app, a migration script, a hotfix that forgot the
-        check, or the admin. If a refusal reaches Stub&apos;s own spend or reserve path, it comes
-        back as a denial with reason <Mono>db_refused</Mono> and is recorded like any other, so the
-        audit trail shows it.
-      </>
-    ),
-    cites: [repoFile("db/schema.sql"), repoFile("scripts/migrate.ts"), repoFile("core/ledger.ts")],
+    name: "policies",
+    body: "Per-transaction and rolling-window caps, vendor lists and approval thresholds, checked on every spend.",
+  },
+];
+
+const DATABASES = [
+  {
+    name: "Aurora DSQL",
+    writers: "every Region",
+    outcome: "one commits, the other gets 40001",
+    tone: "text-commit font-medium",
   },
   {
-    title: "The app can't rewrite its own history: 42501",
-    body: (
-      <>
-        The app connects as <Mono>stub_app</Mono>, never as admin. That role can append entries and
-        move balances. It cannot update or delete an entry, create or drop a table, or create an
-        account, and each attempt fails with SQLSTATE 42501. It signs in through Vercel OIDC with
-        one-hour sessions and an IAM role allowed only <Mono>dsql:DbConnect</Mono>.
-      </>
-    ),
-    cites: [repoFile("db/app-role.sql"), repoFile("infra/stub-app-role.yaml")],
+    name: "Aurora PostgreSQL Global",
+    writers: "one Region",
+    outcome: "all writes go through one primary Region",
+    tone: "text-fg-dim",
   },
   {
-    title: "Policy runs on every spend",
-    body: "Per-transaction caps, rolling-window limits, vendor allow and block lists and approval thresholds are checked inside the same transaction. A velocity breaker freezes a runaway agent, and a kill switch freezes one agent or the whole fleet.",
-    cites: [repoFile("core/policy.ts")],
-  },
-  {
-    title: "Paying exactly once",
-    body: "For a payment that can't be undone, Stub reserves the amount first, the agent pays once outside the transaction, then Stub settles the real cost and refunds the difference. Settle and release each happen once, and a sweeper reclaims holds left behind by a crash.",
-    cites: [repoFile("core/settlement.ts")],
-  },
-  {
-    title: "Tokens are spend too",
-    body: "The SDK meters LLM calls through the same budget. It holds an estimate, runs the call once, then settles the real token cost. It reads OpenAI and Anthropic usage, and you supply the rates, because a price table shipped inside a package goes stale and bills you wrong.",
-    cites: [repoFile("sdk/llm.ts")],
-  },
-  {
-    title: "Ask the ledger in plain English",
-    body: "Ask how much Marketing's agents spent on data APIs and the model fills in a constrained, parameterized query over the ledger. It never writes SQL against your data, and a built-in parser answers when the model is unavailable.",
-    cites: [repoFile("core/query.ts")],
+    name: "DynamoDB global tables",
+    writers: "every Region",
+    outcome: "both commit, last writer wins, budget overspent",
+    tone: "text-deny",
   },
 ];
 
@@ -98,134 +97,142 @@ export default function HowItWorks() {
   return (
     <>
       <SiteNav current="how" />
+      <main>
+        <PageHeader
+          title="How a spend moves through Stub."
+          intro="Each spend is one database transaction. The money moves only after it commits, and three rules in the database keep the budget and its record whole."
+        />
 
-      <header className="mx-auto max-w-6xl px-4 pt-14 pb-14 sm:px-6 sm:pt-20 lg:grid lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-x-12">
-        <div className="lg:col-start-2">
-          <h1 className="max-w-3xl font-display text-[2.6rem] font-medium leading-[1.04] tracking-[-0.03em] text-fg sm:text-6xl">
-            A budget the database refuses to break.
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-fg-dim">
-            Stub sits between your agents and the money they spend. Each spend is a double-entry
-            transaction, and three refusals from the database keep the budget and its record whole.
-            Here is the design, with the file that enforces each part beside it.
-          </p>
-        </div>
-      </header>
+        <Section
+          id="spend"
+          title="The life of a spend"
+          sources={[
+            repoFile("sdk/index.ts"),
+            repoFile("core/ledger.ts"),
+            repoFile("core/policy.ts"),
+          ]}
+        >
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
+            <ol className="space-y-7">
+              <NumberedStep n={1} head="The agent asks first">
+                The SDK puts <Mono>guard()</Mono> in front of any paid call.
+              </NumberedStep>
+              <NumberedStep n={2} head="Policy runs inside the transaction">
+                Caps up the hierarchy, vendor rules, approval thresholds, the velocity breaker and
+                the kill switch are checked in the same transaction as the write.
+              </NumberedStep>
+              <NumberedStep n={3} head="Double entry, one commit">
+                The agent&apos;s budget is debited, the vendor is credited, and every ancestor
+                balance moves with them.
+              </NumberedStep>
+              <NumberedStep n={4} head="Pay, or record the refusal">
+                On commit the agent pays. On refusal it gets a denial, and the ledger keeps a denial
+                entry with the reason.
+              </NumberedStep>
+            </ol>
+            <CodeBlock title="agent.ts">{`import { StubClient } from "trystub";
 
-      <div className="border-t border-line">
-        {CONCEPTS.map((concept) => (
-          <article
-            key={concept.title}
-            className="mx-auto grid max-w-6xl gap-y-4 border-b border-line px-4 py-10 last:border-b-0 sm:px-6 lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-x-12"
-          >
-            <div className="min-w-0 lg:col-start-2">
-              <h2 className="font-display text-[1.65rem] font-medium leading-tight tracking-[-0.015em] text-fg">
-                {concept.title}
-              </h2>
-              <p className="mt-3 max-w-2xl text-[17px] leading-relaxed text-fg-dim">
-                {concept.body}
-              </p>
+const stub = new StubClient({
+  apiKey: process.env.STUB_API_KEY,
+});
+
+const allowed = await stub.guard({
+  vendorAccountId,
+  amountUsd: 0.02,
+  intent: "fetch market data",
+});
+
+if (allowed) await doThePaidThing();`}</CodeBlock>
+          </div>
+        </Section>
+
+        <Section
+          id="refusals"
+          muted
+          title="Three refusals from the database"
+          intro="Each guarantee is enforced by Aurora DSQL and answered with a standard Postgres SQLSTATE."
+        >
+          <div className="space-y-4">
+            {REFUSALS.map((refusal) => (
+              <article
+                key={refusal.code}
+                className="grid gap-x-10 gap-y-4 rounded-lg border border-line bg-ink p-6 sm:p-8 md:grid-cols-[11rem_minmax(0,1fr)]"
+              >
+                <div>
+                  <p className="font-mono text-3xl font-medium text-deny">{refusal.code}</p>
+                  <p className="mt-1 font-mono text-xs text-fg-mute">{refusal.condition}</p>
+                </div>
+                <div className="min-w-0">
+                  <h3 className="text-xl font-semibold text-fg">{refusal.refuses}</h3>
+                  <p className="mt-3 max-w-2xl leading-relaxed text-fg-dim">
+                    {REFUSAL_DETAIL[refusal.code]}
+                  </p>
+                  <Sources items={refusal.sources} className="mt-5" />
+                </div>
+              </article>
+            ))}
+          </div>
+        </Section>
+
+        <Section
+          id="data-model"
+          title="The data model"
+          intro="Four tables do the work. The schema uses no triggers and no foreign keys, so it runs unchanged on Aurora DSQL and on Postgres."
+          sources={[repoFile("db/schema.sql")]}
+        >
+          <dl className="grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2">
+            {TABLES.map((table) => (
+              <div key={table.name} className="bg-ink p-6">
+                <dt className="font-mono text-[15px] font-medium text-fg">{table.name}</dt>
+                <dd className="mt-2 text-[15px] leading-relaxed text-fg-dim">{table.body}</dd>
+              </div>
+            ))}
+          </dl>
+        </Section>
+
+        <Section
+          id="why-dsql"
+          muted
+          title="Why Aurora DSQL"
+          intro="One budget across two Regions needs both Regions to write the same balance and agree on the result. That takes active-active, strongly consistent replication, and on AWS only Aurora DSQL offers it."
+          sources={[repoFile("db/client.ts"), repoFile("db/failover.ts")]}
+        >
+          <div className="overflow-hidden rounded-lg border border-line bg-ink">
+            <div className="hidden grid-cols-[minmax(0,1fr)_minmax(0,0.7fr)_minmax(0,1.5fr)] gap-6 border-b border-line bg-surface px-5 py-3 text-sm font-medium text-fg-dim sm:grid">
+              <span>Database</span>
+              <span>Writes in</span>
+              <span>Two Regions spend the last dollar</span>
             </div>
-            <ul className="margin-rule flex flex-wrap gap-x-4 gap-y-1 lg:col-start-1 lg:row-start-1 lg:block lg:space-y-1.5 lg:border-r-[3px] lg:pt-2 lg:pr-6">
-              {concept.cites.map((cite) => (
-                <li key={cite.href} className="min-w-0">
-                  <a
-                    href={cite.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="break-words font-mono text-[13px] text-fg-mute transition-colors hover:text-brand"
-                  >
-                    {cite.label}
-                  </a>
+            <ul className="divide-y divide-line">
+              {DATABASES.map((row) => (
+                <li
+                  key={row.name}
+                  className="grid gap-1 px-5 py-4 text-[15px] sm:grid-cols-[minmax(0,1fr)_minmax(0,0.7fr)_minmax(0,1.5fr)] sm:gap-6"
+                >
+                  <span className="font-medium text-fg">{row.name}</span>
+                  <span className="text-fg-dim">
+                    <span className="sm:hidden">Writes in </span>
+                    {row.writers}
+                  </span>
+                  <span className={row.tone}>{row.outcome}</span>
                 </li>
               ))}
             </ul>
-          </article>
-        ))}
-      </div>
-
-      <SiteSection
-        title="Try it yourself."
-        intro="Production's console holds a live ledger, so it opens only with the operator's token. You can still test the guarantee on production, and run the whole console on your laptop."
-        cites={[
-          { label: "/proof", href: "/proof" },
-          { label: "README quickstart", href: `${GITHUB_URL}#quickstart` },
-        ]}
-      >
-        <ol className="max-w-2xl space-y-6">
-          <NumberedStep n={1} head="Go around the app">
-            On <TextLink href="/proof">/proof</TextLink>, send the statements a buggy path would
-            send and read the SQLSTATE production returns.
-          </NumberedStep>
-          <NumberedStep n={2} head="Start the console locally">
-            Follow the quickstart. With local Postgres in Docker, the console opens without a token
-            and with sample agents.
-          </NumberedStep>
-          <NumberedStep n={3} head="Run a spend">
-            In Simulate a spend, authorize a small amount. It commits and shows up in the ledger.
-          </NumberedStep>
-          <NumberedStep n={4} head="Trip a limit">
-            Authorize more than an agent has left. It is denied and recorded, and the balance holds.
-          </NumberedStep>
-        </ol>
-        <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-          <PrimaryLink href="/proof">Try to break it</PrimaryLink>
-          <SecondaryLink href={`${GITHUB_URL}#quickstart`}>Run it locally</SecondaryLink>
-        </div>
-      </SiteSection>
-
-      <SiteSection
-        title="Drop it into an agent."
-        intro="Put the budget gate in front of any paid call. The money moves only after the spend commits."
-        cites={[repoFile("sdk/index.ts"), repoFile("sdk/llm.ts"), repoFile("sdk/x402.ts")]}
-      >
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-8">
-          <CodeBlock>{`import { StubClient } from "trystub";
-
-const stub = new StubClient({ apiKey: process.env.STUB_API_KEY });
-
-if (await stub.guard({ vendorAccountId, amountUsd: 0.02, intent: "fetch market data" })) {
-  await doThePaidThing();
-}`}</CodeBlock>
-          <div>
-            <p className="max-w-2xl leading-relaxed text-fg-dim">
-              For LLM calls, where the cost is known only afterwards, hold an estimate and settle
-              the real token spend.
-            </p>
-            <div className="mt-4">
-              <CodeBlock caption="No dependencies. Ships as ESM and CommonJS. Every call has a timeout and bounded retries, and a retried spend resolves to the same ledger entry.">{`import { meterLLM, estimateUsd } from "trystub/llm";
-
-const pricing = { inputPerMTok: 3, outputPerMTok: 15 };
-
-const response = await meterLLM(
-  stub,
-  { vendorAccountId, pricing, estimatedUsd: estimateUsd(promptTokens, maxOutput, pricing) },
-  () => callTheModel(),
-);`}</CodeBlock>
-            </div>
           </div>
-        </div>
-      </SiteSection>
+          <p className="mt-6 max-w-2xl leading-relaxed text-fg-dim">
+            If the primary Region stops answering, the app opens its next connection on the peer and
+            keeps spending against the same balance. It moves back when the primary answers again.
+            Either Region is correct, because both see the same ledger.
+          </p>
+        </Section>
 
-      <SiteSection
-        title="Run the whole thing locally."
-        intro={
-          <>
-            You don&apos;t need an AWS account. Point Stub at local Postgres and the console, the
-            ledger and the CHECK constraints work the same way. Transactions run at{" "}
-            <Mono>SERIALIZABLE</Mono>, so plain Postgres raises the same 40001 as Aurora DSQL.{" "}
-            <Mono>npm run db:app-role</Mono> creates <Mono>stub_app</Mono> locally too, for the
-            42501 refusals.
-          </>
-        }
-        cites={[repoFile("docker-compose.yml"), repoFile("test/local/overspend.test.ts")]}
-      >
-        <CodeBlock caption="Then run npm run test:local to watch ten agents race one budget.">{`npm run db:up
-echo 'DATABASE_URL=postgres://stub:stub@localhost:5432/stub' >> .env
-npm run migrate && npm run seed
-npm run dev`}</CodeBlock>
-      </SiteSection>
-
+        <Section title="See it hold">
+          <div className="-mt-4 flex flex-col gap-3 sm:flex-row">
+            <PrimaryLink href="/proof">Try to break it</PrimaryLink>
+            <SecondaryLink href="/security">Read the security review</SecondaryLink>
+          </div>
+        </Section>
+      </main>
       <SiteFooter />
     </>
   );
