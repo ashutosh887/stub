@@ -149,10 +149,11 @@ Ships as both ESM and CommonJS, so `import` and `require` both work.
 
 ## Links
 
-- Live console: [trystub.vercel.app](https://trystub.vercel.app)
+- Docs: [trystub.vercel.app/docs](https://trystub.vercel.app/docs)
+- Try to break it on production: [trystub.vercel.app/proof](https://trystub.vercel.app/proof)
+- Security review, with every before and after number: [trystub.vercel.app/security](https://trystub.vercel.app/security)
 - Source: [github.com/ashutosh887/stub](https://github.com/ashutosh887/stub)
 - Changelog: [CHANGELOG.md](https://github.com/ashutosh887/stub/blob/main/sdk/CHANGELOG.md)
-- How it was built: [the build story on Hashnode](https://ashutosh887.hashnode.dev/building-a-budget-your-ai-agents-physically-cannot-overspend-on-aurora-dsql)
 
 ## License
 

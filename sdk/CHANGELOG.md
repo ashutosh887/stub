@@ -10,6 +10,11 @@ published verbatim as the body of the matching
 
 ## [Unreleased]
 
+### Changed
+
+- The README links the docs, the live proof and the security review on the site. Its "Live
+  console" link went to the home page, and the console itself opens only with the operator's token.
+
 ## [2.0.1] - 2026-11-27
 
 No code change. The built `dist` is byte-identical to 2.0.0.
