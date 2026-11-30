@@ -1,15 +1,11 @@
 import { ImageResponse } from "next/og";
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
+import { OgMark } from "@/components/brand-mark";
 
 export const alt = "Stub: the general ledger for agent spend";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function OpengraphImage() {
-  const logo = await readFile(join(process.cwd(), "public", "logo.png"));
-  const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
-
   return new ImageResponse(
     <div
       style={{
@@ -24,7 +20,7 @@ export default async function OpengraphImage() {
       }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
-        <img src={logoSrc} alt="" width={104} height={104} />
+        <OgMark size={104} />
         <span style={{ fontSize: 56, fontWeight: 600, color: "#0f1729", letterSpacing: -1 }}>
           Stub
         </span>

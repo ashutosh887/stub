@@ -1,9 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import { FaGithub } from "react-icons/fa6";
+import { BrandLockup } from "@/components/brand-mark";
 import { MobileMenu } from "@/components/mobile-menu";
 import { FOCUS } from "@/components/site-kit";
-import { NAV_LINKS, type NavKey } from "@/config/nav";
+import { CONSOLE_URL, NAV_LINKS, type NavKey } from "@/config/nav";
 import { GITHUB_URL } from "@/config/seo";
 
 export function SiteNav({ current }: { current?: NavKey }) {
@@ -20,15 +20,7 @@ export function SiteNav({ current }: { current?: NavKey }) {
             aria-current={current === "home" ? "page" : undefined}
             className={`flex shrink-0 items-center gap-2 rounded-md ${FOCUS}`}
           >
-            <Image
-              src="/logo.png"
-              alt=""
-              width={26}
-              height={26}
-              className="rounded-[5px]"
-              priority
-            />
-            <span className="text-lg font-semibold tracking-[-0.02em] text-fg">Stub</span>
+            <BrandLockup />
           </Link>
           <ul className="hidden items-center gap-1 md:flex">
             {NAV_LINKS.map((link) => (
@@ -58,7 +50,7 @@ export function SiteNav({ current }: { current?: NavKey }) {
             <FaGithub className="h-5 w-5" />
           </a>
           <Link
-            href="/dashboard"
+            href={CONSOLE_URL}
             aria-current={current === "dashboard" ? "page" : undefined}
             className={`hidden rounded-md px-3 py-2 text-[15px] transition-colors hover:text-fg md:inline-flex ${FOCUS} ${
               current === "dashboard" ? "font-medium text-fg" : "text-fg-dim"

@@ -1,6 +1,5 @@
 import { ImageResponse } from "next/og";
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
+import { OgMark } from "@/components/brand-mark";
 import { RACE, dollars, driverName, inWords } from "@/lib/race";
 
 export const alt = "Stub proof: the same race took a budget negative before, and stops at zero now";
@@ -31,9 +30,6 @@ const d = (points: { x: number; y: number }[]) =>
   points.map((p, i) => `${i ? "L" : "M"}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
 
 export default async function ProofImage() {
-  const logo = await readFile(join(process.cwd(), "public", "logo.png"));
-  const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
-
   const { before, after } = RACE;
   const values = [...before.points, ...after.points].flatMap((p) => [p.low, p.high, 0]);
   const low = Math.min(...values);
@@ -69,7 +65,7 @@ export default async function ProofImage() {
     >
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <img src={logoSrc} alt="" width={56} height={56} />
+          <OgMark size={56} />
           <span style={{ fontSize: 34, fontWeight: 600, color: FG }}>Stub</span>
         </div>
         <span style={{ fontSize: 24, color: BRAND }}>trystub.vercel.app/proof</span>
