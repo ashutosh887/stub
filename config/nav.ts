@@ -1,4 +1,4 @@
-import { GITHUB_URL, NPM_URL, REVIEW_POST_URL, VIDEO_URL } from "@/config/seo";
+import { AWS_ARTICLE_URL, GITHUB_URL, NPM_URL, REVIEW_POST_URL, VIDEO_URL } from "@/config/seo";
 
 export type NavKey = "home" | "features" | "how" | "security" | "docs" | "proof" | "dashboard";
 
@@ -27,6 +27,7 @@ export const FOOTER_COLUMNS: { head: string; links: NavLink[] }[] = [
       { key: "proof", href: "/proof", label: "Try to break it" },
       { key: "video", href: VIDEO_URL, label: "Video walkthrough" },
       { key: "review-post", href: REVIEW_POST_URL, label: "The review write-up" },
+      { key: "aws-article", href: AWS_ARTICLE_URL, label: "Why Aurora DSQL and AWS" },
     ],
   },
   {

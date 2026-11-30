@@ -7,6 +7,8 @@ export const GITHUB_URL = "https://github.com/ashutosh887/stub";
 export const VIDEO_URL = "https://www.youtube.com/watch?v=HYyVnpy2O9k";
 export const REVIEW_POST_URL =
   "https://builder.aws.com/project/3Mpqrh3sbSwKMIqLykxmLmmxtQy/stub-a-well-architected-review-showed-my-ai-agents-dollar300-budget-could-reach-dollar700-now-aurora-dsql-refuses-it";
+export const AWS_ARTICLE_URL =
+  "https://builder.aws.com/content/3MpzPi7zf4T2vf0GmmjWuI1Gaa4/stub-how-aurora-dsql-iam-and-aws-backup-let-the-database-refuse-my-ai-agents-overspend";
 
 export const SITE_NAME = "Stub";
 export const TITLE = "Stub: the general ledger for agent spend";
@@ -155,7 +157,7 @@ const softwareSchema = {
   ],
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   author: { "@id": `${SITE_URL}/#author` },
-  sameAs: [NPM_URL, GITHUB_URL, REVIEW_POST_URL],
+  sameAs: [NPM_URL, GITHUB_URL, REVIEW_POST_URL, AWS_ARTICLE_URL],
 };
 
 const websiteSchema = {
