@@ -226,6 +226,38 @@ Resources:
         - Id: ops-topic
           Arn: !Ref AlertTopic
 
+  IamPolicyChangeRule:
+    Type: AWS::Events::Rule
+    Properties:
+      Name: wa-iam-policy-change
+      Description: >-
+        WA SEC03-BP01, SEC04-BP02: a call that creates, attaches, detaches or rewrites an IAM
+        policy, or changes a role trust policy, goes to the ops topic. IAM is global and reports
+        to us-east-1, so this rule only matches in that Region.
+      EventPattern:
+        source: [aws.iam]
+        detail-type: [AWS API Call via CloudTrail]
+        detail:
+          eventSource: [iam.amazonaws.com]
+          eventName:
+            - CreatePolicy
+            - CreatePolicyVersion
+            - DeletePolicy
+            - DeletePolicyVersion
+            - SetDefaultPolicyVersion
+            - AttachUserPolicy
+            - DetachUserPolicy
+            - PutUserPolicy
+            - DeleteUserPolicy
+            - AttachRolePolicy
+            - DetachRolePolicy
+            - PutRolePolicy
+            - DeleteRolePolicy
+            - UpdateAssumeRolePolicy
+      Targets:
+        - Id: ops-topic
+          Arn: !Ref AlertTopic
+
   Recorder:
     Type: AWS::Config::ConfigurationRecorder
     Properties:
