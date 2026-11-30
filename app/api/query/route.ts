@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { answerSpendQuestion, openaiEnabled } from "@/lib/ai";
+import { guestScoped } from "@/db/guest";
 import { describeQuery, parseQuestion, summarize } from "@/core/query";
 import {
   getCachedQuery,
@@ -31,11 +32,11 @@ export const POST = withRoute(
 
     let payload: Record<string, unknown>;
     try {
-      if (!openaiEnabled) throw new Error("OpenAI not configured");
+      if (!openaiEnabled || guestScoped()) throw new Error("OpenAI not configured");
       const result = await answerSpendQuestion(question);
       payload = { ...result, engine: "openai" };
     } catch (llmErr) {
-      if (openaiEnabled) {
+      if (openaiEnabled && !guestScoped()) {
         log.warn("query_openai_fallback", { requestId, error: (llmErr as Error).message });
       }
       try {

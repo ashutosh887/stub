@@ -3,6 +3,7 @@ import { awsCredentialsProvider } from "@vercel/oidc-aws-credentials-provider";
 import { Pool, type PoolClient } from "pg";
 import { aws, db, dsql } from "@/config";
 import { type Connectable, type Endpoint, FailoverPool } from "./failover";
+import { guestScoped, isGuest } from "./guest";
 import { SandboxPool } from "./sandbox";
 
 export type { Connectable } from "./failover";
@@ -17,7 +18,7 @@ export interface DsqlConfig {
 }
 
 function refuseInSandbox(): void {
-  if (db.driver === "sandbox") throw new Error("the sandbox has no database server");
+  if (guestScoped()) throw new Error("a guest request never connects to a database server");
 }
 
 export function createPool(config: DsqlConfig): Pool {
@@ -128,22 +129,22 @@ export function createFailoverPool(primary: Endpoint, peer: Endpoint): FailoverP
 let pool: Connectable | undefined;
 
 export function createBurstPool(max: number): Connectable & { end(): Promise<void> } {
-  if (db.driver === "sandbox") return sandboxPool();
+  if (guestScoped()) return sandboxPool();
   if (!db.url && dsql.failover && dsql.peerEndpoint) {
     return createFailoverPool(regionalEndpoint("primary", max), regionalEndpoint("peer", max));
   }
   return createDriverPool(max);
 }
 
-let sandbox: SandboxPool | undefined;
+const shared = globalThis as { stubGuestLedger?: SandboxPool };
 
 function sandboxPool(): SandboxPool {
-  sandbox ??= new SandboxPool();
-  return sandbox;
+  shared.stubGuestLedger ??= new SandboxPool();
+  return shared.stubGuestLedger;
 }
 
 export function getPool(): Connectable {
-  if (db.driver === "sandbox") return sandboxPool();
+  if (guestScoped()) return sandboxPool();
   if (pool) return pool;
   const failover = !db.url && dsql.failover && dsql.peerEndpoint;
   pool = failover
@@ -153,16 +154,20 @@ export function getPool(): Connectable {
 }
 
 export function activeRegion(): string | null {
-  if (db.url || db.driver === "sandbox") return null;
+  if (db.url) return null;
   return pool instanceof FailoverPool ? pool.active.region : dsql.region;
 }
 
+export async function poolForRequest(): Promise<Connectable> {
+  return (await isGuest()) ? sandboxPool() : getPool();
+}
+
 export async function query<T = unknown>(text: string, params?: unknown[]) {
-  return getPool().query<T extends object ? T : never>(text, params);
+  return (await poolForRequest()).query<T extends object ? T : never>(text, params);
 }
 
 export async function withTransaction<T>(fn: (client: PoolClient) => Promise<T>): Promise<T> {
-  const client = await getPool().connect();
+  const client = await (await poolForRequest()).connect();
   try {
     await client.query("BEGIN");
     const result = await fn(client);

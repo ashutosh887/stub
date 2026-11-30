@@ -1,8 +1,8 @@
 import { AdminLogin } from "@/components/admin-login";
+import { GuestSignIn } from "@/components/guest-access";
 import { SiteFooter } from "@/components/site-footer";
-import { CodeBlock, PrimaryLink, SecondaryLink, TextLink } from "@/components/site-kit";
+import { CodeBlock, SecondaryLink, TextLink } from "@/components/site-kit";
 import { SiteNav } from "@/components/site-nav";
-import { CONSOLE_URL } from "@/config/nav";
 import { GITHUB_URL } from "@/config/seo";
 
 const LOCAL_RUN = `git clone ${GITHUB_URL} && cd stub
@@ -29,19 +29,19 @@ export function ConsoleGate() {
 
             <div className="mt-10 space-y-4">
               <section
-                aria-labelledby="gate-sandbox"
+                aria-labelledby="gate-guest"
                 className="rounded-lg border border-fg bg-ink p-6 sm:p-8"
               >
-                <h2 id="gate-sandbox" className="text-xl font-semibold text-fg">
-                  Use the same console in the sandbox
+                <h2 id="gate-guest" className="text-xl font-semibold text-fg">
+                  Continue as a guest
                 </h2>
                 <p className="mt-2 max-w-xl leading-relaxed text-fg-dim">
-                  Every page and button, on sample agents held in memory. Spend, trip a limit,
-                  freeze an agent, run the drills. No sign-in, and nothing reaches the production
-                  ledger.
+                  The same console, every page and button, on sample agents. Spend, trip a limit,
+                  freeze an agent, run the drills. Guests work on sample data kept apart from the
+                  live ledger, so nothing you press reaches it.
                 </p>
-                <div className="mt-5">
-                  <PrimaryLink href={CONSOLE_URL}>Open the sandbox console</PrimaryLink>
+                <div className="mt-5 w-fit">
+                  <GuestSignIn />
                 </div>
               </section>
 

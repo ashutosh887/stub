@@ -3,7 +3,7 @@ import { ConsoleGate } from "@/components/console-gate";
 import { SettlementDemo } from "@/components/settlement-demo";
 import { ConsoleHeader, Empty, LedgerSection, utcStamp } from "@/components/console-kit";
 import { NumberedStep } from "@/components/site-kit";
-import { adminPageAllowed } from "@/lib/api";
+import { consoleAccess } from "@/lib/api";
 import { listAccounts, listReservations } from "@/lib/data";
 import { formatUsd } from "@/lib/money";
 
@@ -25,7 +25,7 @@ const STATUS: Record<string, { label: string; tone: string }> = {
 };
 
 export default async function SettlementPage() {
-  if (!(await adminPageAllowed())) return <ConsoleGate />;
+  if (!(await consoleAccess())) return <ConsoleGate />;
 
   const [accounts, reservations] = await Promise.all([listAccounts(), listReservations(12)]);
   const budgets = accounts

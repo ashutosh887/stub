@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SiteNav } from "@/components/site-nav";
-import { security } from "@/config";
-import { SITE_URL } from "@/config/seo";
+import { GuestSignOut } from "@/components/guest-access";
+import { consoleAccess } from "@/lib/api";
 
 export type AppTab = "overview" | "incident" | "settlement" | "audit" | "attribution";
 
@@ -42,30 +42,25 @@ export function AppTabs({ current }: { current: AppTab }) {
   );
 }
 
-export function ConsoleShell({ tab, children }: { tab: AppTab; children: React.ReactNode }) {
+export async function ConsoleShell({ tab, children }: { tab: AppTab; children: React.ReactNode }) {
+  const guest = (await consoleAccess()) === "guest";
   return (
     <>
       <SiteNav current="dashboard" />
       <AppTabs current={tab} />
-      {security.sandbox && <SandboxBar />}
+      {guest && <GuestBar />}
       <main className="pb-16">{children}</main>
     </>
   );
 }
 
-function SandboxBar() {
+function GuestBar() {
   return (
     <div className="border-b border-line bg-surface">
       <p className="mx-auto max-w-6xl px-4 py-2.5 text-sm leading-relaxed text-fg-dim sm:px-6">
-        <span className="font-medium text-fg">Sandbox.</span> Sample data in memory, so try
-        anything: spend, freeze, add a policy, run the drills. It resets when the server restarts.
-        Production opens this console only with the operator&apos;s token.{" "}
-        <a
-          href={`${SITE_URL}/proof`}
-          className="text-fg underline decoration-line-bright underline-offset-4 hover:decoration-fg"
-        >
-          Try to break the live database
-        </a>
+        <span className="font-medium text-fg">Guest view.</span> Sample data kept apart from the
+        live ledger and shared by every guest, so press anything: spend, freeze, add a policy, run
+        the drills. It resets when the server restarts. <GuestSignOut />
       </p>
     </div>
   );

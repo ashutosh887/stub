@@ -41,13 +41,13 @@ Region.
 | `query_cache`      | `cache_key`, `created_at`                                                                                          | Internal     | As above                                                                            |
 | `proof_runs`       | every column (`ran_at`, `region`, `statements`, `refused`, `accepted`); no IP, no visitor identifier               | Public       | No expiry; the app role may only insert and read, an operator prunes it             |
 
-## Sandbox deployment
+## Guest view
 
-The sandbox (`STUB_SANDBOX=1`, its own Vercel project) holds only the sample data in
-`db/sandbox-seed.sql`, in memory, plus whatever visitors type into it. Class: **Public**. It has no
-AWS credentials, no `DATABASE_URL` and no OpenAI key, and its database code refuses to open a
-connection to any server, so no production row can reach it. Retention: until the server instance
-restarts.
+A guest in the console works on `db/sandbox.ts`: the sample data in `db/sandbox-seed.sql`, in the
+server's memory, plus whatever guests type into it. Class: **Public**. Every database path in a
+guest request ends there, connections to a real database are refused, and guest questions are not
+sent to OpenAI, so no production row reaches a guest and no guest write reaches the ledger.
+Retention: until the server process restarts.
 
 ## Exports and API responses
 

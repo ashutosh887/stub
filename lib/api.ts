@@ -6,8 +6,12 @@ import { log } from "@/lib/log";
 import { rateLimit } from "@/lib/rate-limit";
 import { ValidationError } from "@/lib/validate";
 import { isConflict } from "@/core/store";
+import { guestScoped, onGuestRequest, runAsCaller, runAsGuest } from "@/db/guest";
 
 export const ADMIN_COOKIE = "stub_admin";
+export const GUEST_COOKIE = "stub_guest";
+
+const GUEST_ROUTES = new Set(["spend", "reserve", "settle", "release"]);
 
 export class HttpError extends Error {
   constructor(
@@ -52,7 +56,7 @@ function clientIp(request: Request): string {
 }
 
 function openWithoutToken(): boolean {
-  return !security.production || security.sandbox;
+  return !security.production;
 }
 
 function digest(value: string): Buffer {
@@ -73,6 +77,7 @@ export function isCron(request: Request): boolean {
 }
 
 export function isAdmin(request: Request): boolean {
+  if (guestScoped()) return true;
   if (!security.authEnabled) return openWithoutToken();
   return tokenMatches(bearer(request) ?? cookie(request, ADMIN_COOKIE));
 }
@@ -81,6 +86,30 @@ export async function adminPageAllowed(): Promise<boolean> {
   if (!security.authEnabled) return openWithoutToken();
   const jar = await cookies();
   return tokenMatches(jar.get(ADMIN_COOKIE)?.value);
+}
+
+async function guestPage(): Promise<boolean> {
+  try {
+    const jar = await cookies();
+    return jar.get(GUEST_COOKIE)?.value === "1" && !(await adminPageAllowed());
+  } catch {
+    return false;
+  }
+}
+
+onGuestRequest(guestPage);
+
+export type ConsoleAccess = "operator" | "guest";
+
+export async function consoleAccess(): Promise<ConsoleAccess | null> {
+  if (await adminPageAllowed()) return "operator";
+  return (await guestPage()) ? "guest" : null;
+}
+
+function guestRequest(request: Request, opts: RouteOptions): boolean {
+  if (!opts.admin && !GUEST_ROUTES.has(opts.name)) return false;
+  if (bearer(request) || cookie(request, GUEST_COOKIE) !== "1") return false;
+  return !isAdmin(request);
 }
 
 function respond(body: unknown, status: number, requestId: string): NextResponse {
@@ -107,6 +136,11 @@ export function withRoute(
       return res;
     }
 
+    if (guestRequest(request, opts)) return runAsGuest(() => handle(request, requestId, start));
+    return runAsCaller(() => handle(request, requestId, start));
+  };
+
+  async function handle(request: Request, requestId: string, start: number): Promise<NextResponse> {
     if (opts.cron && !isCron(request)) {
       log.warn("unauthorized", { route: opts.name, requestId });
       return respond({ error: "unauthorized" }, 401, requestId);
@@ -144,7 +178,7 @@ export function withRoute(
       });
       return respond({ error: "internal error", requestId }, 500, requestId);
     }
-  };
+  }
 }
 
 export async function readJson<T>(request: Request): Promise<T> {

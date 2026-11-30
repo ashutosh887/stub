@@ -2,7 +2,6 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { PageHeader, PrimaryLink, SecondaryLink, Section, TextLink } from "@/components/site-kit";
 import { CONSOLE_PAGES, FEATURE_GROUPS } from "@/config/content";
-import { CONSOLE_URL } from "@/config/nav";
 
 export const dynamic = "force-static";
 
@@ -61,8 +60,9 @@ export default function Features() {
           title="The operator console"
           intro={
             <>
-              Five pages over the ledger. The sandbox opens them to anyone, on sample data held in
-              memory. In production they open only with the operator&apos;s token.
+              Five pages over the ledger. The operator signs in with a token. Anyone else can
+              continue as a guest and press every button on sample data, kept apart from the live
+              ledger.
             </>
           }
         >
@@ -74,9 +74,8 @@ export default function Features() {
               </li>
             ))}
             <li className="flex flex-col justify-center gap-3 bg-ink p-6">
-              <PrimaryLink href={CONSOLE_URL}>Open the sandbox console</PrimaryLink>
+              <PrimaryLink href="/dashboard">Open the console</PrimaryLink>
               <SecondaryLink href="/docs#run-locally">Run it locally</SecondaryLink>
-              <SecondaryLink href="/dashboard">Operator sign-in</SecondaryLink>
             </li>
           </ul>
         </Section>

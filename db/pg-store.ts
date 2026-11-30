@@ -1,5 +1,5 @@
 import type { PoolClient } from "pg";
-import { type Connectable, getPool } from "./client";
+import { type Connectable, poolForRequest } from "./client";
 import { isEndpointFailure } from "./failover";
 import { db } from "@/config";
 import type { Policy } from "@/core/policy";
@@ -32,12 +32,12 @@ export function beginStatement(): string {
 export class PgStore implements Store {
   constructor(private readonly given?: Connectable) {}
 
-  private get pool(): Connectable {
-    return this.given ?? getPool();
+  private async pool(): Promise<Connectable> {
+    return this.given ?? (await poolForRequest());
   }
 
   async transaction<T>(fn: (tx: Tx) => Promise<T>): Promise<T> {
-    const client = await this.pool.connect();
+    const client = await (await this.pool()).connect();
     let broken: Error | undefined;
     const onError = (err: Error) => {
       broken ??= err;
@@ -61,7 +61,9 @@ export class PgStore implements Store {
   }
 
   async listExpiredReservations(olderThan: Date): Promise<Reservation[]> {
-    const { rows } = await this.pool.query(
+    const { rows } = await (
+      await this.pool()
+    ).query(
       `SELECT id, budget_account_id, vendor_account_id, held_micro, settled_micro,
               status, transaction_id, agent_id, session_id, user_id, intent, cost_center,
               receipt, created_at

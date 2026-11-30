@@ -2,7 +2,7 @@ import { ConsoleShell } from "@/components/app-tabs";
 import { ConsoleGate } from "@/components/console-gate";
 import { ConsoleHeader } from "@/components/console-kit";
 import { IncidentReplay } from "@/components/incident-replay";
-import { adminPageAllowed } from "@/lib/api";
+import { consoleAccess } from "@/lib/api";
 import { SCENARIOS } from "@/lib/incidents";
 
 export const runtime = "nodejs";
@@ -17,7 +17,7 @@ export const metadata = {
 };
 
 export default async function IncidentPage() {
-  if (!(await adminPageAllowed())) return <ConsoleGate />;
+  if (!(await consoleAccess())) return <ConsoleGate />;
 
   return (
     <ConsoleShell tab="incident">

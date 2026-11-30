@@ -31,7 +31,7 @@ import {
   utcStamp,
 } from "@/components/console-kit";
 import { Mono, Stamp, TextLink } from "@/components/site-kit";
-import { adminPageAllowed } from "@/lib/api";
+import { consoleAccess } from "@/lib/api";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -55,7 +55,7 @@ const LINK =
   "text-fg-dim underline decoration-brand-dim underline-offset-4 transition-colors hover:text-fg hover:decoration-brand";
 
 export default async function Dashboard() {
-  if (!(await adminPageAllowed())) return <ConsoleGate />;
+  if (!(await consoleAccess())) return <ConsoleGate />;
 
   const [accounts, entries, denials, policies, fleetSpend, agents] = await Promise.all([
     listAccounts(),

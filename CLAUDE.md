@@ -165,17 +165,18 @@ normalization, CDC→Kinesis live feed.
   `docker-compose.yml`) and every `DSQL_*` var is ignored; leave it unset for Aurora DSQL. Local
   mode is a faithful OCC model, not a mock, so `npm run test:local` proves the invariant with no
   AWS account.
-- **Sandbox mode:** `STUB_SANDBOX=1` makes `db.driver` `sandbox`: `getPool()` and
-  `createBurstPool()` return `db/sandbox.ts` `SandboxPool`, an in-process PGlite built from
-  `db/schema.sql` plus `db/sandbox-seed.sql` (sample data, timestamps shifted to now) behind a mutex,
-  and `createPool`/`createPostgresPool` throw, so the mode can never open a connection to a real
-  database. With no `ADMIN_TOKEN` the console opens to everyone (`openWithoutToken`), shows a
-  sandbox bar, `/` goes to `/dashboard`, the marketing pages redirect to the main site and
-  `robots.txt` disallows everything. It runs as its own Vercel project (`SANDBOX_URL` in
-  `config/seo.ts`); every "Console" link points there, and production keeps the console behind the
-  token. `test/invariant/sandbox.test.ts` fails if the mode can reach a server or loses the
-  CHECKs. Regenerate the seed with `pg_dump --data-only --column-inserts` from a freshly seeded
-  local Postgres, keeping only the `INSERT` lines.
+- **Guest view:** the console gate's "Continue as guest" sets the `stub_guest` cookie (`POST
+/api/auth` with `{ guest: true }`; `DELETE /api/auth` clears it). It is not a credential: it only
+  ever routes to sample data. `lib/api.ts` `consoleAccess()` returns `operator`, `guest` or `null`;
+  `withRoute` runs an admin route or spend/reserve/settle/release that carries the cookie and no
+  token or agent key inside `db/guest.ts` `runAsGuest`, and every other route inside `runAsCaller`.
+  In a guest request `getPool()`, `poolForRequest()` (used by `query`, `withTransaction` and
+  `PgStore`) and `createBurstPool()` return `db/sandbox.ts` `SandboxPool`, one in-process PGlite per
+  server process built from `db/schema.sql` plus `db/sandbox-seed.sql` (timestamps shifted to now),
+  and `createPool`/`createPostgresPool` throw, so a guest can never reach the real ledger. Guest
+  questions skip OpenAI. `test/invariant/guest.test.ts` fails if a guest path can open a real
+  connection or the sample ledger loses the CHECKs. Regenerate the seed with `pg_dump --data-only
+--column-inserts` from a freshly seeded local Postgres, keeping only the `INSERT` lines.
 - `sdk/`: the **drop-in SDK** (`index.ts` `StubClient` with `guard`/`spend`/`reserve`/`settle`/
   `release`, plus per-call timeout, bounded retry on network/`429`/`5xx`, and a generated
   idempotency key on `spend`/`reserve` so a retry can never double-charge) + thin mockable
@@ -209,7 +210,7 @@ normalization, CDC→Kinesis live feed.
   and its `FAQPage` JSON-LD are on `/docs`. Marketing copy cites only numbers in
   `measurements/wa-review/RESULTS.md`, with no em/en dashes or interpuncts. Every
   route runs through `lib/api.ts` `withRoute` (request id, sanitized errors, admin auth, rate
-  limit); page-level gating via `adminPageAllowed`; a visitor without the token gets `components/console-gate.tsx` (the operator sign-in beside three ways in without a token: the sandbox console, `/proof` and running the console on local Postgres), and the console pages are `noindex` and out of the sitemap. Auth is enforced when `ADMIN_TOKEN` is set;
+  limit); page-level gating via `adminPageAllowed`; a visitor without the token gets `components/console-gate.tsx` (the operator sign-in beside three ways in without a token: continue as a guest, `/proof`, and running the console on local Postgres), and the console pages are `noindex` and out of the sitemap. Auth is enforced when `ADMIN_TOKEN` is set;
   unset, it is open in development and closed in production. `/proof` is public: its button posts to
   `POST /api/proof` (`lib/proof.ts` `runProof`), which sends six statements as the app's own
   connection, each in its own `BEGIN … ROLLBACK`, and returns the SQLSTATE per statement; it refuses

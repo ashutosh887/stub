@@ -21,28 +21,9 @@ const securityHeaders = [
   },
 ];
 
-const SITE = "https://trystub.vercel.app";
-
-async function sandboxRedirects() {
-  if (process.env.STUB_SANDBOX !== "1") return [];
-  return [
-    { source: "/", destination: "/dashboard", permanent: false },
-    ...[
-      "/features",
-      "/how-it-works",
-      "/security",
-      "/docs",
-      "/proof",
-      "/llms.txt",
-      "/sitemap.xml",
-    ].map((source) => ({ source, destination: `${SITE}${source}`, permanent: false })),
-  ];
-}
-
 const nextConfig = {
   serverExternalPackages: ["pg", "@aws-sdk/dsql-signer", "@electric-sql/pglite"],
   outputFileTracingIncludes: { "/**": ["./db/schema.sql", "./db/sandbox-seed.sql"] },
-  redirects: sandboxRedirects,
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },

@@ -1,7 +1,7 @@
 import { ConsoleShell } from "@/components/app-tabs";
 import { ConsoleGate } from "@/components/console-gate";
 import { ConsoleHeader, Empty, LedgerSection } from "@/components/console-kit";
-import { adminPageAllowed } from "@/lib/api";
+import { consoleAccess } from "@/lib/api";
 import { type AttributionRow, listAttribution } from "@/lib/data";
 import { formatUsd } from "@/lib/money";
 
@@ -20,7 +20,7 @@ const LINK =
   "text-fg underline decoration-brand-dim underline-offset-4 transition-colors hover:decoration-brand";
 
 export default async function AttributionPage() {
-  if (!(await adminPageAllowed())) return <ConsoleGate />;
+  if (!(await consoleAccess())) return <ConsoleGate />;
 
   const [byCostCenter, byTeam, byVendor] = await Promise.all([
     listAttribution("costCenter"),

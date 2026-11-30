@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import { security } from "@/config";
 import { SITE_URL } from "@/config/seo";
 
 const ANSWER_ENGINES = [
@@ -17,7 +16,6 @@ const ANSWER_ENGINES = [
 ];
 
 export default function robots(): MetadataRoute.Robots {
-  if (security.sandbox) return { rules: [{ userAgent: "*", disallow: "/" }] };
   return {
     rules: [
       { userAgent: "*", allow: "/", disallow: "/api/" },

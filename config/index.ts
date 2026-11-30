@@ -16,14 +16,13 @@ function int(name: string, fallback: number): number {
   return Number.isFinite(parsed) ? parsed : fallback;
 }
 
-export type DbDriver = "dsql" | "postgres" | "sandbox";
+export type DbDriver = "dsql" | "postgres";
 
 export const db = {
   get url(): string | undefined {
     return env("DATABASE_URL");
   },
   get driver(): DbDriver {
-    if (env("STUB_SANDBOX") === "1") return "sandbox";
     return env("DATABASE_URL") ? "postgres" : "dsql";
   },
   appUser: "stub_app",
@@ -82,9 +81,6 @@ export const security = {
   },
   get production(): boolean {
     return process.env.NODE_ENV === "production" || process.env.VERCEL_ENV === "production";
-  },
-  get sandbox(): boolean {
-    return env("STUB_SANDBOX") === "1";
   },
 };
 

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { BrandLockup } from "@/components/brand-mark";
 import { ProductionStatus } from "@/components/production-status";
-import { security } from "@/config";
 import { FOOTER_COLUMNS } from "@/config/nav";
 import sdkPackage from "@/sdk/package.json";
 
@@ -45,7 +44,7 @@ export function SiteFooter() {
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-sm text-fg-mute sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>MIT licensed. Built with Next.js on Vercel.</p>
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-6">
-            {security.sandbox ? <p>Sandbox: sample data in memory</p> : <ProductionStatus />}
+            <ProductionStatus />
             <p className="font-mono text-[13px]">trystub {sdkPackage.version}</p>
           </div>
         </div>

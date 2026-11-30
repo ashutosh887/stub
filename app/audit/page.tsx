@@ -2,7 +2,7 @@ import { ConsoleShell } from "@/components/app-tabs";
 import { ConsoleGate } from "@/components/console-gate";
 import { AuditPanel } from "@/components/audit-panel";
 import { ConsoleHeader, Empty, LedgerSection } from "@/components/console-kit";
-import { adminPageAllowed } from "@/lib/api";
+import { consoleAccess } from "@/lib/api";
 import { auditReport } from "@/lib/data";
 
 export const runtime = "nodejs";
@@ -20,7 +20,7 @@ const LINK =
   "text-fg underline decoration-brand-dim underline-offset-4 transition-colors hover:decoration-brand";
 
 export default async function AuditPage() {
-  if (!(await adminPageAllowed())) return <ConsoleGate />;
+  if (!(await consoleAccess())) return <ConsoleGate />;
 
   const report = await auditReport();
 

@@ -14,7 +14,6 @@ import {
   TextLink,
 } from "@/components/site-kit";
 import { HEADLINE_ROWS, REFUSALS } from "@/config/content";
-import { CONSOLE_URL } from "@/config/nav";
 import consoleShot from "@/public/console.webp";
 
 export const dynamic = "force-static";
@@ -63,7 +62,7 @@ export default function Home() {
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <PrimaryLink href="/proof">Try to break it</PrimaryLink>
-                <SecondaryLink href={CONSOLE_URL}>Open the console</SecondaryLink>
+                <SecondaryLink href="/dashboard">Open the console</SecondaryLink>
               </div>
               <p className="mt-6 font-mono text-sm text-fg-mute">npm install trystub</p>
             </div>
@@ -112,10 +111,10 @@ export default function Home() {
 
         <Section
           title="One screen for the whole fleet's money."
-          intro="Budgets for every team and agent, the journal as it posts, every refusal with its reason, and the controls to freeze or cap any of them. The sandbox runs the same console on sample agents, so you can press every button."
+          intro="Budgets for every team and agent, the journal as it posts, every refusal with its reason, and the controls to freeze or cap any of them. Continue as a guest to press every button on sample data, kept apart from the live ledger."
         >
           <a
-            href={CONSOLE_URL}
+            href="/dashboard"
             className="group block overflow-hidden rounded-lg border border-line-bright bg-ink shadow-[0_1px_2px_rgba(15,23,41,0.06),0_12px_32px_-12px_rgba(15,23,41,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-4"
           >
             <span className="flex items-center gap-3 border-b border-line bg-surface px-4 py-2.5">
@@ -125,7 +124,7 @@ export default function Home() {
                 <span className="h-2.5 w-2.5 rounded-full bg-line-bright" />
               </span>
               <span className="font-mono text-[13px] text-fg-mute group-hover:text-fg">
-                trystub-sandbox.vercel.app/dashboard
+                trystub.vercel.app/dashboard
               </span>
             </span>
             <Image
@@ -137,9 +136,9 @@ export default function Home() {
             />
           </a>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
-            <PrimaryLink href={CONSOLE_URL}>Open the sandbox console</PrimaryLink>
+            <PrimaryLink href="/dashboard">Open the console</PrimaryLink>
             <p className="text-[15px] text-fg-dim">
-              No sign-in. Production keeps this console behind the operator&apos;s token.
+              Continue as a guest, or sign in with the operator&apos;s token.
             </p>
           </div>
         </Section>
@@ -203,20 +202,20 @@ if (await stub.guard({ vendorAccountId, amountUsd: 0.02 })) {
                 See the database refuse it yourself.
               </h2>
               <p className="mt-3 max-w-xl text-[17px] leading-relaxed text-brand-dim">
-                One button sends six statements to production as the app&apos;s own role. Or press
-                every button in the sandbox console, with no sign-in.
+                One button sends six statements to production as the app&apos;s own role. Or open
+                the console as a guest and press every button.
               </p>
             </div>
             <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
               <Link href="/proof" className={`${CTA_BUTTON} bg-ink text-fg hover:bg-surface`}>
                 Try to break it
               </Link>
-              <a
-                href={CONSOLE_URL}
+              <Link
+                href="/dashboard"
                 className={`${CTA_BUTTON} border border-brand-dim text-ink hover:border-ink`}
               >
                 Open the console
-              </a>
+              </Link>
             </div>
           </div>
         </section>

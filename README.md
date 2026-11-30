@@ -8,8 +8,8 @@ Stub keeps one budget for a whole fleet of AI agents, and the database refuses a
 would break it.
 
 **Live:** [trystub.vercel.app](https://trystub.vercel.app), on Amazon Aurora DSQL and Next.js on
-Vercel. **Console:** [the sandbox](https://trystub-sandbox.vercel.app/dashboard) runs every page
-and button on sample data, with no sign-in; production keeps it behind the operator's token.
+Vercel. **Console:** [trystub.vercel.app/dashboard](https://trystub.vercel.app/dashboard) opens
+with the operator's token, or as a guest on sample data kept apart from the live ledger.
 
 ---
 
