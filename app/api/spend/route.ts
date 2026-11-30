@@ -57,7 +57,7 @@ export const POST = withRoute({ name: "spend" }, async ({ request, requestId }) 
       intent: body.intent,
       costCenter: body.costCenter,
       receipt: body.receipt,
-      approve: body.approve === true,
+      approve: scopedAgentId === undefined && body.approve === true,
     },
     { maxRetries: limits.occMaxRetries },
   );
