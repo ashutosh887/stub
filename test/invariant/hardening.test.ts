@@ -95,6 +95,22 @@ describe("admin auth guard", () => {
     );
   });
 
+  it("the sweep cron accepts only the CRON_SECRET bearer, and nothing when it is unset", async () => {
+    const { isCron } = await import("@/lib/api");
+    const withBearer = (t: string) =>
+      new Request("http://x", { headers: { authorization: `Bearer ${t}` } });
+    delete process.env.CRON_SECRET;
+    expect(isCron(withBearer("anything"))).toBe(false);
+    process.env.CRON_SECRET = "cron-s3cret";
+    process.env.ADMIN_TOKEN = "s3cret";
+    expect(isCron(withBearer("cron-s3cret"))).toBe(true);
+    expect(isCron(withBearer("s3cret"))).toBe(false);
+    expect(isCron(new Request("http://x", { headers: { cookie: "stub_admin=cron-s3cret" } }))).toBe(
+      false,
+    );
+    delete process.env.CRON_SECRET;
+  });
+
   it("fails closed in production when ADMIN_TOKEN is unset", async () => {
     const { isAdmin } = await import("@/lib/api");
     const previous = process.env.VERCEL_ENV;

@@ -37,6 +37,7 @@ export interface RouteHandler {
   file: string;
   wrapped: boolean;
   admin: boolean;
+  cron: boolean;
 }
 
 export function handlersIn(source: string, file: string): RouteHandler[] {
@@ -53,6 +54,7 @@ export function handlersIn(source: string, file: string): RouteHandler[] {
       file,
       wrapped: m[1] !== undefined,
       admin: m[1] !== undefined && /\badmin:\s*true\b/.test(m[2] ?? ""),
+      cron: m[1] !== undefined && /\bcron:\s*true\b/.test(m[2] ?? ""),
     });
   }
   return found;
@@ -67,7 +69,7 @@ export function ungated(
   return handlers
     .filter((h) => {
       if (!h.wrapped) return true;
-      if (h.admin) return false;
+      if (h.admin || h.cron) return false;
       if (h.key in publicRoutes) return false;
       if (h.key in agentRoutes) {
         const source = sources.get(h.file) ?? "";

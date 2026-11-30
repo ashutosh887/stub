@@ -73,6 +73,9 @@ export const security = {
   get adminToken(): string | undefined {
     return env("ADMIN_TOKEN");
   },
+  get cronSecret(): string | undefined {
+    return env("CRON_SECRET");
+  },
   get authEnabled(): boolean {
     return Boolean(env("ADMIN_TOKEN"));
   },

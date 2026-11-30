@@ -8,7 +8,7 @@ import { log } from "@/lib/log";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-export const POST = withRoute({ name: "sweep", admin: true }, async ({ requestId }) => {
+async function sweep(requestId: string) {
   const results = await sweepExpiredReservations(store, limits.reservationTtlSeconds);
   const released = results.filter((r) => r.status === "released").length;
 
@@ -19,4 +19,10 @@ export const POST = withRoute({ name: "sweep", admin: true }, async ({ requestId
     swept: results.length,
     released,
   });
-});
+}
+
+export const POST = withRoute({ name: "sweep", admin: true }, ({ requestId }) => sweep(requestId));
+
+export const GET = withRoute({ name: "sweep-cron", cron: true }, ({ requestId }) =>
+  sweep(requestId),
+);

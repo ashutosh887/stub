@@ -27,6 +27,7 @@ export interface RouteContext {
 interface RouteOptions {
   name: string;
   admin?: boolean;
+  cron?: boolean;
   rateLimitMax?: number;
 }
 
@@ -58,10 +59,17 @@ function digest(value: string): Buffer {
   return createHash("sha256").update(value, "utf8").digest();
 }
 
-export function tokenMatches(provided: string | null | undefined): boolean {
-  const expected = security.adminToken;
+function secretMatches(provided: string | null | undefined, expected: string | undefined): boolean {
   if (!expected || provided == null) return false;
   return timingSafeEqual(digest(provided), digest(expected));
+}
+
+export function tokenMatches(provided: string | null | undefined): boolean {
+  return secretMatches(provided, security.adminToken);
+}
+
+export function isCron(request: Request): boolean {
+  return secretMatches(bearer(request), security.cronSecret);
 }
 
 export function isAdmin(request: Request): boolean {
@@ -97,6 +105,11 @@ export function withRoute(
       const res = respond({ error: "rate limit exceeded" }, 429, requestId);
       res.headers.set("retry-after", String(Math.max(1, Math.ceil((rl.resetAt - start) / 1000))));
       return res;
+    }
+
+    if (opts.cron && !isCron(request)) {
+      log.warn("unauthorized", { route: opts.name, requestId });
+      return respond({ error: "unauthorized" }, 401, requestId);
     }
 
     if (opts.admin && !isAdmin(request)) {
