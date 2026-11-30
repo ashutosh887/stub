@@ -136,11 +136,15 @@ export function createBurstPool(max: number): Connectable & { end(): Promise<voi
   return createDriverPool(max);
 }
 
-const shared = globalThis as { stubGuestLedger?: SandboxPool };
+const GUEST_LEDGER_RESET_MS = 30 * 60_000;
+
+const shared = globalThis as { stubGuestLedger?: { pool: SandboxPool; bornAt: number } };
 
 function sandboxPool(): SandboxPool {
-  shared.stubGuestLedger ??= new SandboxPool();
-  return shared.stubGuestLedger;
+  const current = shared.stubGuestLedger;
+  if (current && Date.now() - current.bornAt < GUEST_LEDGER_RESET_MS) return current.pool;
+  shared.stubGuestLedger = { pool: new SandboxPool(), bornAt: Date.now() };
+  return shared.stubGuestLedger.pool;
 }
 
 export function getPool(): Connectable {

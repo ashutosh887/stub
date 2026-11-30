@@ -47,7 +47,7 @@ A guest in the console works on `db/sandbox.ts`: the sample data in `db/sandbox-
 server's memory, plus whatever guests type into it. Class: **Public**. Every database path in a
 guest request ends there, connections to a real database are refused, and guest questions are not
 sent to OpenAI, so no production row reaches a guest and no guest write reaches the ledger.
-Retention: until the server process restarts.
+Retention: 30 minutes, then the sample ledger is rebuilt from the seed; a restart also clears it.
 
 ## Exports and API responses
 

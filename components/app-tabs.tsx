@@ -60,7 +60,7 @@ function GuestBar() {
       <p className="mx-auto max-w-6xl px-4 py-2.5 text-sm leading-relaxed text-fg-dim sm:px-6">
         <span className="font-medium text-fg">Guest view.</span> Sample data kept apart from the
         live ledger and shared by every guest, so press anything: spend, freeze, add a policy, run
-        the drills. It resets when the server restarts. <GuestSignOut />
+        the drills. It resets every 30 minutes. <GuestSignOut />
       </p>
     </div>
   );

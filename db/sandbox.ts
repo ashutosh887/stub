@@ -5,6 +5,7 @@ import type { PGlite } from "@electric-sql/pglite";
 import type { Connectable } from "./failover";
 
 const TABLES_WITH_TIME = ["accounts", "entries", "denials", "reservations", "policies", "agents"];
+const SAMPLE_SPAN_MS = 5 * 86_400_000;
 
 function file(name: string): string {
   return readFileSync(join(process.cwd(), "db", name), "utf8");
@@ -24,16 +25,19 @@ async function boot(): Promise<PGlite> {
   const db = await PGlite.create();
   await db.exec(schema());
   await db.exec(file("sandbox-seed.sql"));
-  const { rows } = await db.query<{ latest: Date | null }>(
-    "SELECT max(created_at) AS latest FROM entries",
+  const { rows } = await db.query<{ first: Date | null; latest: Date | null }>(
+    "SELECT min(created_at) AS first, max(created_at) AS latest FROM entries",
   );
+  const first = rows[0]?.first;
   const latest = rows[0]?.latest;
-  if (latest) {
-    const shiftMs = Date.now() - 5 * 60_000 - new Date(latest).getTime();
+  if (first && latest) {
+    const seededSpanMs = new Date(latest).getTime() - new Date(first).getTime();
+    const stretch = seededSpanMs > 0 ? SAMPLE_SPAN_MS / seededSpanMs : 1;
+    const end = new Date(Date.now() - 5 * 60_000);
     for (const table of TABLES_WITH_TIME) {
       await db.query(
-        `UPDATE ${table} SET created_at = created_at + ($1::bigint * interval '1 millisecond')`,
-        [shiftMs],
+        `UPDATE ${table} SET created_at = $1::timestamptz - ($2::timestamptz - created_at) * $3::float8`,
+        [end, latest, stretch],
       );
     }
   }

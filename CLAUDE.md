@@ -172,7 +172,8 @@ normalization, CDC→Kinesis live feed.
   token or agent key inside `db/guest.ts` `runAsGuest`, and every other route inside `runAsCaller`.
   In a guest request `getPool()`, `poolForRequest()` (used by `query`, `withTransaction` and
   `PgStore`) and `createBurstPool()` return `db/sandbox.ts` `SandboxPool`, one in-process PGlite per
-  server process built from `db/schema.sql` plus `db/sandbox-seed.sql` (timestamps shifted to now),
+  server process, rebuilt every 30 minutes, from `db/schema.sql` plus `db/sandbox-seed.sql` (timestamps
+  spread over the last five days, order kept),
   and `createPool`/`createPostgresPool` throw, so a guest can never reach the real ledger. Guest
   questions skip OpenAI. `test/invariant/guest.test.ts` fails if a guest path can open a real
   connection or the sample ledger loses the CHECKs. Regenerate the seed with `pg_dump --data-only
