@@ -1,4 +1,4 @@
-import { BLOG_URL, GITHUB_URL, NPM_URL, VIDEO_URL } from "@/config/seo";
+import { GITHUB_URL, NPM_URL, VIDEO_URL } from "@/config/seo";
 
 export type NavKey = "home" | "features" | "how" | "security" | "docs" | "proof" | "dashboard";
 
@@ -53,7 +53,6 @@ export const FOOTER_COLUMNS: { head: string; links: NavLink[] }[] = [
         href: `${BLOB}/docs/data-classification.md`,
         label: "Data classification",
       },
-      { key: "blog", href: BLOG_URL, label: "Blog" },
     ],
   },
 ];

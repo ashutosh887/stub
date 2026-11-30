@@ -1,4 +1,4 @@
-import { BLOG_URL, DESCRIPTION, FAQS, GITHUB_URL, NPM_URL, SITE_URL, TITLE } from "@/config/seo";
+import { DESCRIPTION, FAQS, GITHUB_URL, NPM_URL, SITE_URL, TITLE } from "@/config/seo";
 import { raceSentences } from "@/lib/race";
 
 export const dynamic = "force-static";
@@ -53,7 +53,6 @@ function body(): string {
     `- [Measurements](${BLOB}/measurements/wa-review/RESULTS.md): every number on the site, with how it was measured`,
     `- [Database guardrail GitHub Action](${GITHUB_URL}/tree/main/.github/actions/db-guardrail): run the same refusal probes against your own Postgres or Aurora DSQL in CI`,
     `- [Schema](${BLOB}/db/schema.sql) and [app role grants](${BLOB}/db/app-role.sql)`,
-    `- [Build notes](${BLOG_URL})`,
     "",
     "## FAQ",
     "",
