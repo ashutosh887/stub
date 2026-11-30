@@ -51,6 +51,7 @@
   },
   "dependencies": {
     "@aws-sdk/dsql-signer": "^3.1178.0",
+    "@electric-sql/pglite": "^0.6.1",
     "@vercel/oidc-aws-credentials-provider": "^3.3.22",
     "next": "^16.4.6",
     "openai": "^7.65.0",

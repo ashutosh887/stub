@@ -1,5 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
+import { BrandLockup } from "@/components/brand-mark";
+import { ProductionStatus } from "@/components/production-status";
+import { security } from "@/config";
 import { FOOTER_COLUMNS } from "@/config/nav";
 import sdkPackage from "@/sdk/package.json";
 
@@ -11,8 +13,7 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-6xl gap-10 px-4 pt-14 pb-10 sm:px-6 md:grid-cols-[minmax(0,1.3fr)_repeat(3,minmax(0,1fr))]">
         <div>
           <Link href="/" className="inline-flex items-center gap-2">
-            <Image src="/logo.png" alt="" width={24} height={24} className="rounded-[5px]" />
-            <span className="text-lg font-semibold tracking-[-0.02em] text-fg">Stub</span>
+            <BrandLockup />
           </Link>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-fg-dim">
             The general ledger for agent spend. One budget your agents can&apos;t break, enforced by
@@ -43,7 +44,10 @@ export function SiteFooter() {
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-sm text-fg-mute sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>MIT licensed. Built with Next.js on Vercel.</p>
-          <p className="font-mono text-[13px]">trystub {sdkPackage.version}</p>
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-6">
+            {security.sandbox ? <p>Sandbox: sample data in memory</p> : <ProductionStatus />}
+            <p className="font-mono text-[13px]">trystub {sdkPackage.version}</p>
+          </div>
         </div>
       </div>
     </footer>

@@ -1,4 +1,6 @@
-import { BLOG_URL, GITHUB_URL, NPM_URL } from "@/config/seo";
+import { BLOG_URL, GITHUB_URL, NPM_URL, SANDBOX_URL } from "@/config/seo";
+
+export const CONSOLE_URL = `${SANDBOX_URL}/dashboard`;
 
 export type NavKey = "home" | "features" | "how" | "security" | "docs" | "proof" | "dashboard";
 
@@ -25,6 +27,7 @@ export const FOOTER_COLUMNS: { head: string; links: NavLink[] }[] = [
       { key: "how", href: "/how-it-works", label: "How it works" },
       { key: "security", href: "/security", label: "Security review" },
       { key: "proof", href: "/proof", label: "Try to break it" },
+      { key: "sandbox", href: CONSOLE_URL, label: "Sandbox console" },
     ],
   },
   {
@@ -44,7 +47,7 @@ export const FOOTER_COLUMNS: { head: string; links: NavLink[] }[] = [
   {
     head: "Operators",
     links: [
-      { key: "console", href: "/dashboard", label: "Console" },
+      { key: "console", href: "/dashboard", label: "Operator sign-in" },
       { key: "results", href: `${BLOB}/measurements/wa-review/RESULTS.md`, label: "Measurements" },
       { key: "incident", href: `${BLOB}/docs/incident-response.md`, label: "Incident response" },
       {

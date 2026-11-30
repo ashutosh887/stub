@@ -3,6 +3,7 @@ import { awsCredentialsProvider } from "@vercel/oidc-aws-credentials-provider";
 import { Pool, type PoolClient } from "pg";
 import { aws, db, dsql } from "@/config";
 import { type Connectable, type Endpoint, FailoverPool } from "./failover";
+import { SandboxPool } from "./sandbox";
 
 export type { Connectable } from "./failover";
 
@@ -15,7 +16,12 @@ export interface DsqlConfig {
   max?: number;
 }
 
+function refuseInSandbox(): void {
+  if (db.driver === "sandbox") throw new Error("the sandbox has no database server");
+}
+
 export function createPool(config: DsqlConfig): Pool {
+  refuseInSandbox();
   const { endpoint, region } = config;
   const database = config.database ?? dsql.database;
   const user = config.user ?? dsql.user;
@@ -52,6 +58,7 @@ export function createPool(config: DsqlConfig): Pool {
 }
 
 export function createPostgresPool(url: string, max?: number): Pool {
+  refuseInSandbox();
   const isLocal = /@(localhost|127\.0\.0\.1|host\.docker\.internal)[:/]/.test(url);
 
   const created = new Pool({
@@ -121,13 +128,22 @@ export function createFailoverPool(primary: Endpoint, peer: Endpoint): FailoverP
 let pool: Connectable | undefined;
 
 export function createBurstPool(max: number): Connectable & { end(): Promise<void> } {
+  if (db.driver === "sandbox") return sandboxPool();
   if (!db.url && dsql.failover && dsql.peerEndpoint) {
     return createFailoverPool(regionalEndpoint("primary", max), regionalEndpoint("peer", max));
   }
   return createDriverPool(max);
 }
 
+let sandbox: SandboxPool | undefined;
+
+function sandboxPool(): SandboxPool {
+  sandbox ??= new SandboxPool();
+  return sandbox;
+}
+
 export function getPool(): Connectable {
+  if (db.driver === "sandbox") return sandboxPool();
   if (pool) return pool;
   const failover = !db.url && dsql.failover && dsql.peerEndpoint;
   pool = failover
@@ -137,7 +153,7 @@ export function getPool(): Connectable {
 }
 
 export function activeRegion(): string | null {
-  if (db.url) return null;
+  if (db.url || db.driver === "sandbox") return null;
   return pool instanceof FailoverPool ? pool.active.region : dsql.region;
 }
 

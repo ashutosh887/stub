@@ -2,6 +2,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { PageHeader, PrimaryLink, SecondaryLink, Section, TextLink } from "@/components/site-kit";
 import { CONSOLE_PAGES, FEATURE_GROUPS } from "@/config/content";
+import { CONSOLE_URL } from "@/config/nav";
 
 export const dynamic = "force-static";
 
@@ -60,8 +61,8 @@ export default function Features() {
           title="The operator console"
           intro={
             <>
-              Five pages over the live ledger. In production they open only with the operator&apos;s
-              token. On local Postgres they open without one, with sample agents.
+              Five pages over the ledger. The sandbox opens them to anyone, on sample data held in
+              memory. In production they open only with the operator&apos;s token.
             </>
           }
         >
@@ -73,7 +74,8 @@ export default function Features() {
               </li>
             ))}
             <li className="flex flex-col justify-center gap-3 bg-ink p-6">
-              <PrimaryLink href="/docs#run-locally">Run the console locally</PrimaryLink>
+              <PrimaryLink href={CONSOLE_URL}>Open the sandbox console</PrimaryLink>
+              <SecondaryLink href="/docs#run-locally">Run it locally</SecondaryLink>
               <SecondaryLink href="/dashboard">Operator sign-in</SecondaryLink>
             </li>
           </ul>

@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { FOCUS } from "@/components/site-kit";
-import { NAV_LINKS, type NavKey } from "@/config/nav";
+import { CONSOLE_URL, NAV_LINKS, type NavKey } from "@/config/nav";
 import { GITHUB_URL } from "@/config/seo";
 
 const MORE: { key: NavKey | "github"; href: string; label: string }[] = [
-  { key: "dashboard", href: "/dashboard", label: "Console" },
+  { key: "dashboard", href: CONSOLE_URL, label: "Console" },
   { key: "github", href: GITHUB_URL, label: "GitHub" },
 ];
 

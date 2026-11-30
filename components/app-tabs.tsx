@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { SiteNav } from "@/components/site-nav";
+import { security } from "@/config";
+import { SITE_URL } from "@/config/seo";
 
 export type AppTab = "overview" | "incident" | "settlement" | "audit" | "attribution";
 
@@ -45,7 +47,26 @@ export function ConsoleShell({ tab, children }: { tab: AppTab; children: React.R
     <>
       <SiteNav current="dashboard" />
       <AppTabs current={tab} />
+      {security.sandbox && <SandboxBar />}
       <main className="pb-16">{children}</main>
     </>
+  );
+}
+
+function SandboxBar() {
+  return (
+    <div className="border-b border-line bg-surface">
+      <p className="mx-auto max-w-6xl px-4 py-2.5 text-sm leading-relaxed text-fg-dim sm:px-6">
+        <span className="font-medium text-fg">Sandbox.</span> Sample data in memory, so try
+        anything: spend, freeze, add a policy, run the drills. It resets when the server restarts.
+        Production opens this console only with the operator&apos;s token.{" "}
+        <a
+          href={`${SITE_URL}/proof`}
+          className="text-fg underline decoration-line-bright underline-offset-4 hover:decoration-fg"
+        >
+          Try to break the live database
+        </a>
+      </p>
+    </div>
   );
 }

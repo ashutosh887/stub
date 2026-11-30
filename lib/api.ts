@@ -52,7 +52,7 @@ function clientIp(request: Request): string {
 }
 
 function openWithoutToken(): boolean {
-  return !security.production;
+  return !security.production || security.sandbox;
 }
 
 function digest(value: string): Buffer {

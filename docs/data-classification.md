@@ -41,6 +41,14 @@ Region.
 | `query_cache`      | `cache_key`, `created_at`                                                                                          | Internal     | As above                                                                            |
 | `proof_runs`       | every column (`ran_at`, `region`, `statements`, `refused`, `accepted`); no IP, no visitor identifier               | Public       | No expiry; the app role may only insert and read, an operator prunes it             |
 
+## Sandbox deployment
+
+The sandbox (`STUB_SANDBOX=1`, its own Vercel project) holds only the sample data in
+`db/sandbox-seed.sql`, in memory, plus whatever visitors type into it. Class: **Public**. It has no
+AWS credentials, no `DATABASE_URL` and no OpenAI key, and its database code refuses to open a
+connection to any server, so no production row can reach it. Retention: until the server instance
+restarts.
+
 ## Exports and API responses
 
 | Output                                                                                | Class        | Who can get it                | Contents                                                                                |

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { RaceStatement } from "@/components/race-statement";
 import { SiteFooter } from "@/components/site-footer";
@@ -13,6 +14,8 @@ import {
   TextLink,
 } from "@/components/site-kit";
 import { HEADLINE_ROWS, REFUSALS } from "@/config/content";
+import { CONSOLE_URL } from "@/config/nav";
+import consoleShot from "@/public/console.webp";
 
 export const dynamic = "force-static";
 
@@ -60,7 +63,7 @@ export default function Home() {
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <PrimaryLink href="/proof">Try to break it</PrimaryLink>
-                <SecondaryLink href="/docs">Read the docs</SecondaryLink>
+                <SecondaryLink href={CONSOLE_URL}>Open the console</SecondaryLink>
               </div>
               <p className="mt-6 font-mono text-sm text-fg-mute">npm install trystub</p>
             </div>
@@ -108,6 +111,41 @@ export default function Home() {
         </Section>
 
         <Section
+          title="One screen for the whole fleet's money."
+          intro="Budgets for every team and agent, the journal as it posts, every refusal with its reason, and the controls to freeze or cap any of them. The sandbox runs the same console on sample agents, so you can press every button."
+        >
+          <a
+            href={CONSOLE_URL}
+            className="group block overflow-hidden rounded-lg border border-line-bright bg-ink shadow-[0_1px_2px_rgba(15,23,41,0.06),0_12px_32px_-12px_rgba(15,23,41,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-4"
+          >
+            <span className="flex items-center gap-3 border-b border-line bg-surface px-4 py-2.5">
+              <span className="flex gap-1.5" aria-hidden="true">
+                <span className="h-2.5 w-2.5 rounded-full bg-line-bright" />
+                <span className="h-2.5 w-2.5 rounded-full bg-line-bright" />
+                <span className="h-2.5 w-2.5 rounded-full bg-line-bright" />
+              </span>
+              <span className="font-mono text-[13px] text-fg-mute group-hover:text-fg">
+                trystub-sandbox.vercel.app/dashboard
+              </span>
+            </span>
+            <Image
+              src={consoleShot}
+              alt="The Stub console: the Northwind AI org budget with $475.88 left to spend of $500.00, two recent refusals, and a freeze-all-spending control."
+              sizes="(min-width: 1152px) 1104px, 100vw"
+              className="block h-auto w-full"
+              priority={false}
+            />
+          </a>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+            <PrimaryLink href={CONSOLE_URL}>Open the sandbox console</PrimaryLink>
+            <p className="text-[15px] text-fg-dim">
+              No sign-in. Production keeps this console behind the operator&apos;s token.
+            </p>
+          </div>
+        </Section>
+
+        <Section
+          muted
           title="Reviewed against AWS Well-Architected."
           intro={
             <>
@@ -125,7 +163,6 @@ export default function Home() {
         </Section>
 
         <Section
-          muted
           title="Three lines in front of any paid call."
           intro="The SDK asks the ledger before money moves. The agent pays only after the spend commits."
         >
@@ -166,20 +203,20 @@ if (await stub.guard({ vendorAccountId, amountUsd: 0.02 })) {
                 See the database refuse it yourself.
               </h2>
               <p className="mt-3 max-w-xl text-[17px] leading-relaxed text-brand-dim">
-                One button sends six statements to production as the app&apos;s own role. Or run the
-                whole console on your laptop, with no AWS account.
+                One button sends six statements to production as the app&apos;s own role. Or press
+                every button in the sandbox console, with no sign-in.
               </p>
             </div>
             <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
               <Link href="/proof" className={`${CTA_BUTTON} bg-ink text-fg hover:bg-surface`}>
                 Try to break it
               </Link>
-              <Link
-                href="/docs#run-locally"
+              <a
+                href={CONSOLE_URL}
                 className={`${CTA_BUTTON} border border-brand-dim text-ink hover:border-ink`}
               >
-                Run it locally
-              </Link>
+                Open the console
+              </a>
             </div>
           </div>
         </section>

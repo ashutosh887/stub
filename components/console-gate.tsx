@@ -1,7 +1,8 @@
 import { AdminLogin } from "@/components/admin-login";
 import { SiteFooter } from "@/components/site-footer";
-import { CodeBlock, PrimaryLink, TextLink } from "@/components/site-kit";
+import { CodeBlock, PrimaryLink, SecondaryLink, TextLink } from "@/components/site-kit";
 import { SiteNav } from "@/components/site-nav";
+import { CONSOLE_URL } from "@/config/nav";
 import { GITHUB_URL } from "@/config/seo";
 
 const LOCAL_RUN = `git clone ${GITHUB_URL} && cd stub
@@ -23,10 +24,27 @@ export function ConsoleGate() {
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-fg-dim">
               It shows a live ledger&apos;s balances, entries and policies, and it can freeze agents
               and change budgets. So in production it opens only with the operator&apos;s token.
-              Without one, there are two ways in.
+              Without one, there are three ways in.
             </p>
 
             <div className="mt-10 space-y-4">
+              <section
+                aria-labelledby="gate-sandbox"
+                className="rounded-lg border border-fg bg-ink p-6 sm:p-8"
+              >
+                <h2 id="gate-sandbox" className="text-xl font-semibold text-fg">
+                  Use the same console in the sandbox
+                </h2>
+                <p className="mt-2 max-w-xl leading-relaxed text-fg-dim">
+                  Every page and button, on sample agents held in memory. Spend, trip a limit,
+                  freeze an agent, run the drills. No sign-in, and nothing reaches the production
+                  ledger.
+                </p>
+                <div className="mt-5">
+                  <PrimaryLink href={CONSOLE_URL}>Open the sandbox console</PrimaryLink>
+                </div>
+              </section>
+
               <section
                 aria-labelledby="gate-proof"
                 className="rounded-lg border border-line bg-ink p-6 sm:p-8"
@@ -39,7 +57,7 @@ export function ConsoleGate() {
                   app&apos;s own database role. Aurora DSQL answers each one, and nothing persists.
                 </p>
                 <div className="mt-5">
-                  <PrimaryLink href="/proof">Try to break it</PrimaryLink>
+                  <SecondaryLink href="/proof">Try to break it</SecondaryLink>
                 </div>
               </section>
 

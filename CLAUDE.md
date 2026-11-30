@@ -165,6 +165,17 @@ normalization, CDC→Kinesis live feed.
   `docker-compose.yml`) and every `DSQL_*` var is ignored; leave it unset for Aurora DSQL. Local
   mode is a faithful OCC model, not a mock, so `npm run test:local` proves the invariant with no
   AWS account.
+- **Sandbox mode:** `STUB_SANDBOX=1` makes `db.driver` `sandbox`: `getPool()` and
+  `createBurstPool()` return `db/sandbox.ts` `SandboxPool`, an in-process PGlite built from
+  `db/schema.sql` plus `db/sandbox-seed.sql` (sample data, timestamps shifted to now) behind a mutex,
+  and `createPool`/`createPostgresPool` throw, so the mode can never open a connection to a real
+  database. With no `ADMIN_TOKEN` the console opens to everyone (`openWithoutToken`), shows a
+  sandbox bar, `/` goes to `/dashboard`, the marketing pages redirect to the main site and
+  `robots.txt` disallows everything. It runs as its own Vercel project (`SANDBOX_URL` in
+  `config/seo.ts`); every "Console" link points there, and production keeps the console behind the
+  token. `test/invariant/sandbox.test.ts` fails if the mode can reach a server or loses the
+  CHECKs. Regenerate the seed with `pg_dump --data-only --column-inserts` from a freshly seeded
+  local Postgres, keeping only the `INSERT` lines.
 - `sdk/`: the **drop-in SDK** (`index.ts` `StubClient` with `guard`/`spend`/`reserve`/`settle`/
   `release`, plus per-call timeout, bounded retry on network/`429`/`5xx`, and a generated
   idempotency key on `spend`/`reserve` so a retry can never double-charge) + thin mockable
@@ -198,7 +209,7 @@ normalization, CDC→Kinesis live feed.
   and its `FAQPage` JSON-LD are on `/docs`. Marketing copy cites only numbers in
   `measurements/wa-review/RESULTS.md`, with no em/en dashes or interpuncts. Every
   route runs through `lib/api.ts` `withRoute` (request id, sanitized errors, admin auth, rate
-  limit); page-level gating via `adminPageAllowed`; a visitor without the token gets `components/console-gate.tsx` (the operator sign-in beside two ways in without a token: `/proof` and running the console on local Postgres), and the console pages are `noindex` and out of the sitemap. Auth is enforced when `ADMIN_TOKEN` is set;
+  limit); page-level gating via `adminPageAllowed`; a visitor without the token gets `components/console-gate.tsx` (the operator sign-in beside three ways in without a token: the sandbox console, `/proof` and running the console on local Postgres), and the console pages are `noindex` and out of the sitemap. Auth is enforced when `ADMIN_TOKEN` is set;
   unset, it is open in development and closed in production. `/proof` is public: its button posts to
   `POST /api/proof` (`lib/proof.ts` `runProof`), which sends six statements as the app's own
   connection, each in its own `BEGIN … ROLLBACK`, and returns the SQLSTATE per statement; it refuses
@@ -211,8 +222,10 @@ normalization, CDC→Kinesis live feed.
   which derives every number and sentence from the runs; `app/proof/opengraph-image.tsx` draws the
   same lines for the share card. The before/after tables on `/` and `/security` copy numbers only from
   `measurements/wa-review/RESULTS.md`.
-- **Branding & SEO** (in `app/`): logo assets (`icon.png`, `apple-icon.png`, `public/logo.png`,
-  all derived from one gold-on-ink mark), dynamic `opengraph-image.tsx` + `twitter-image.tsx`
+- **Branding & SEO** (in `app/`): one mark, a ticket stub with a perforation, in
+  `components/brand-mark.tsx` (`BrandMark`/`BrandLockup` in the nav and footer, `OgMark` for
+  `next/og`); `icon.svg`, `icon.png`, `apple-icon.png` and `public/logo.png` are the white stub on
+  the navy brand square, `public/mark.svg` the bare mark, dynamic `opengraph-image.tsx` + `twitter-image.tsx`
   (1200×630 via `next/og`), rich metadata + `SoftwareApplication` JSON-LD in `layout.tsx`,
   per-page canonicals (the JSON-LD `softwareVersion` reads `sdk/package.json`), `sitemap.ts` / `robots.ts` (answer-engine crawlers named, `/api/` closed to all), and `llms.txt/route.ts`, a static plain-text summary for answer engines built from `config/seo.ts` and `lib/race.ts`, so it cites the same numbers as `/proof`.
 - `scripts/`: operational commands (migrate/seed/seed:activity/check/demo-agent/bench/sweep,

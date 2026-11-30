@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import sdkPackage from "@/sdk/package.json";
 
 export const SITE_URL = "https://trystub.vercel.app";
+export const SANDBOX_URL = "https://trystub-sandbox.vercel.app";
 export const NPM_URL = "https://www.npmjs.com/package/trystub";
 export const GITHUB_URL = "https://github.com/ashutosh887/stub";
 export const BLOG_URL =
