@@ -1293,3 +1293,35 @@ runner throws and ends its client. Neither changes the result here, since the pr
   separate the two duties; not done.
 - The `stub-infra-cfn-exec` role may write the inline policy of roles named `stub-fis-*`, as it may
   for `stub-app` (the residual risk recorded under F07); branch protection on `main` covers both.
+
+# Third review, on the deployed app (30 Nov 2026, UTC)
+
+The same skill, the same scope (Security and Reliability), run 20261130T051609Z-q7m2, against `main`
+at `527e9c7` as deployed and the live account, read-only.
+
+|                          | First review | Second review | Third review |
+| ------------------------ | ------------ | ------------- | ------------ |
+| Security                 | 1 / 5        | 1 / 5         | 3 / 5        |
+| Reliability              | 2 / 5        | 3 / 5         | 3 / 5        |
+| Critical findings        | 3            | 2             | 0            |
+| High findings            | 6            | 8             | 6            |
+| Medium / Low findings    |              |               | 14 / 12      |
+| Best-practice pages read | 115 / 115    | 115 / 115     | 115 / 115    |
+
+- Spot check: 10 of 10 pages re-read and confirmed. No partial, unread or unverified rows.
+- Live during the run: `POST /api/proof` returned 6 of 6 refused (`23514` twice, `42501` four times);
+  admin routes answered 401.
+- CloudTrail: 136 AWS API calls between 05:13:30 and 05:37:33 UTC, all read-only, 54 operations
+  across 19 services in two Regions. The review changed nothing.
+- SEC03-BP01 is still rated High, for the operator's long-lived key rather than the app's identity.
+- The six High findings: the operator's long-lived admin key without MFA; any agent key could approve
+  its own over-threshold spend; one AWS account shared with other workloads; backups deletable by the
+  production admin (governance-mode lock); a 24-hour recovery point for logical damage; the API in
+  one hosting region.
+
+## Fixed after the third review: an agent can no longer approve its own spend
+
+`POST /api/spend` and `POST /api/reserve` passed `approve: true` from an agent's own key to the
+ledger, so an agent could pass the human-approval threshold on its own spend. The `CHECK` still
+capped the amount. Now `approve` counts only from the operator. `test/invariant/agent-approval.test.ts`
+fails on the old routes (2 of 4) and passes on the new (4 of 4). Not re-reviewed.

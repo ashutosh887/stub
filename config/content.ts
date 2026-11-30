@@ -89,11 +89,53 @@ export const HEADLINE_ROWS: CompareRow[] = [
     before: "long-lived access key",
     after: "Vercel OIDC, 1-hour sessions",
   },
+  {
+    measure: "Well-Architected review, Security score",
+    before: "1 of 5, 3 Critical findings",
+    after: "3 of 5, 0 Critical findings",
+  },
 ];
+
+const THIRD_REVIEW = results("Third review, on the deployed app (30 Nov 2026, UTC)");
 
 const STUB_APP = results("3b. What the database accepts from `stub_app`");
 
 export const REVIEW_GROUPS: { id: string; title: string; intro: string; rows: CompareRow[] }[] = [
+  {
+    id: "review",
+    title: "The review",
+    intro:
+      "The Well-Architected Review skill of Agent Toolkit, run three times on Security and Reliability. The third run read the deployed app.",
+    rows: [
+      {
+        measure: "Security score",
+        before: "1 of 5",
+        after: "3 of 5",
+        sources: [THIRD_REVIEW],
+      },
+      {
+        measure: "Reliability score",
+        before: "2 of 5",
+        after: "3 of 5",
+        sources: [THIRD_REVIEW],
+      },
+      {
+        measure: "Critical findings",
+        before: "3",
+        after: "0",
+        sources: [THIRD_REVIEW],
+      },
+      {
+        measure: "An agent's own key approves its over-threshold spend",
+        before: "accepted",
+        after: "ignored, only the operator approves",
+        sources: [
+          file("test/invariant/agent-approval.test.ts"),
+          results("Fixed after the third review: an agent can no longer approve its own spend"),
+        ],
+      },
+    ],
+  },
   {
     id: "ledger",
     title: "The budget",
