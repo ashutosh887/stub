@@ -95,7 +95,8 @@ export default function Security() {
               code and the live AWS account, rated SEC03-BP01 Critical: Stub&apos;s budget check
               lived only in application code, and the app connected to the database as admin. This
               page lists what changed and every number measured afterwards. Each one is copied from{" "}
-              <TextLink href={RESULTS_URL}>RESULTS.md</TextLink>.
+              <TextLink href={RESULTS_URL}>RESULTS.md</TextLink>, and Kiro checked them against the
+              write-up and the review reports.
             </>
           }
         >

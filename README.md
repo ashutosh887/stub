@@ -84,7 +84,8 @@ check took a $3.00 budget to -$7.00 in 20 of 20 runs. With the `CHECK` constrain
 `stub_app` role in place, the same race ends at $0.00 in 20 of 20 runs. Run again on the deployed app, the
 review scored Security 3 of 5, up from 1, with no Critical findings left. What changed is
 on [trystub.vercel.app/security](https://trystub.vercel.app/security), and each number, with
-its time, is in [RESULTS.md](./measurements/wa-review/RESULTS.md).
+its time, is in [RESULTS.md](./measurements/wa-review/RESULTS.md). Kiro then checked every number in
+the write-up against RESULTS.md and the review reports.
 
 ## How we know it holds
 
@@ -105,7 +106,7 @@ its time, is in [RESULTS.md](./measurements/wa-review/RESULTS.md).
   Action. Point it at your own Postgres or Aurora DSQL app role with a JSON file of statements and
   the SQLSTATE each must return. `db-proof` runs it on Stub's own six probes.
 - **`npm run race:bypass`** runs that raw-writer race on its own. On the schema from before the
-  CHECK, all ten committed and the budget ended at −$7.00, as the table owner and as `stub_app`
+  CHECK, all ten committed and the budget ended at -$7.00, as the table owner and as `stub_app`
   alike. The role alone does not stop an overspend, because the app must be able to write balances.
   The same race on Aurora DSQL itself, on a temporary cluster with only the schema changed between
   runs, is in [RESULTS.md](./measurements/wa-review/RESULTS.md) with every run's per-writer timeline
