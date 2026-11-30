@@ -1,4 +1,13 @@
-import { DESCRIPTION, FAQS, GITHUB_URL, NPM_URL, SITE_URL, TITLE } from "@/config/seo";
+import {
+  DESCRIPTION,
+  FAQS,
+  GITHUB_URL,
+  NPM_URL,
+  REVIEW_POST_URL,
+  SITE_URL,
+  TITLE,
+  VIDEO_URL,
+} from "@/config/seo";
 import { raceSentences } from "@/lib/race";
 
 export const dynamic = "force-static";
@@ -44,12 +53,14 @@ function body(): string {
     `- [Security review](${SITE_URL}/security): the Well-Architected finding, what changed, and every before and after number`,
     `- [Features](${SITE_URL}/features): budgets and policy, exactly-once settlement, LLM metering, the ledger and the operator console`,
     `- [Docs](${SITE_URL}/docs): install the SDK, run Stub locally or on Aurora DSQL, the guardrail GitHub Action, and the FAQ`,
-    `- [Operator console](${SITE_URL}/dashboard): the live ledger console; production opens it only with the operator's token, and it opens without one on local Postgres`,
+    `- [Operator console](${SITE_URL}/dashboard): the live ledger console; production opens it with the operator's token or as a guest on a sample ledger kept apart from the live one, and it opens without a token on local Postgres`,
     "",
     "## Sources",
     "",
     `- [Source code](${GITHUB_URL}) (MIT)`,
     `- [SDK on npm](${NPM_URL})`,
+    `- [The review write-up](${REVIEW_POST_URL}) on AWS Builder Center: the finding, the fix and the before and after`,
+    `- [Video](${VIDEO_URL}): the before and after in 90 seconds`,
     `- [Measurements](${BLOB}/measurements/wa-review/RESULTS.md): every number on the site, with how it was measured`,
     `- [Database guardrail GitHub Action](${GITHUB_URL}/tree/main/.github/actions/db-guardrail): run the same refusal probes against your own Postgres or Aurora DSQL in CI`,
     `- [Schema](${BLOB}/db/schema.sql) and [app role grants](${BLOB}/db/app-role.sql)`,

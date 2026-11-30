@@ -12,6 +12,7 @@ Vercel. **Console:** [trystub.vercel.app/dashboard](https://trystub.vercel.app/d
 with the operator's token, or as a guest on sample data kept apart from the live ledger.
 
 **Video:** [the before and after in 90 seconds](https://www.youtube.com/watch?v=HYyVnpy2O9k).
+**Write-up:** [the Well-Architected review and the fix, on AWS Builder Center](https://builder.aws.com/project/3Mpqrh3sbSwKMIqLykxmLmmxtQy/stub-a-well-architected-review-showed-my-ai-agents-dollar300-budget-could-reach-dollar700-now-aurora-dsql-refuses-it).
 
 ---
 

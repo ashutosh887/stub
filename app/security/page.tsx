@@ -11,7 +11,7 @@ import {
   TextLink,
 } from "@/components/site-kit";
 import { REVIEW_GROUPS, file } from "@/config/content";
-import { GITHUB_URL, VIDEO_URL } from "@/config/seo";
+import { GITHUB_URL, REVIEW_POST_URL, VIDEO_URL } from "@/config/seo";
 
 export const dynamic = "force-static";
 
@@ -98,7 +98,8 @@ export default function Security() {
               <TextLink href={RESULTS_URL}>RESULTS.md</TextLink>, and Kiro checked them against the
               write-up and the review reports.{" "}
               <TextLink href={VIDEO_URL}>Watch the 90-second video</TextLink> for the before and
-              after.
+              after, or read{" "}
+              <TextLink href={REVIEW_POST_URL}>the write-up on AWS Builder Center</TextLink>.
             </>
           }
         >
@@ -196,6 +197,7 @@ export default function Security() {
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <PrimaryLink href="/proof">Test the database yourself</PrimaryLink>
             <SecondaryLink href={VIDEO_URL}>Watch the video</SecondaryLink>
+            <SecondaryLink href={REVIEW_POST_URL}>Read the write-up</SecondaryLink>
             <SecondaryLink href={RESULTS_URL}>Read RESULTS.md</SecondaryLink>
           </div>
         </Section>

@@ -5,6 +5,8 @@ export const SITE_URL = "https://trystub.vercel.app";
 export const NPM_URL = "https://www.npmjs.com/package/trystub";
 export const GITHUB_URL = "https://github.com/ashutosh887/stub";
 export const VIDEO_URL = "https://www.youtube.com/watch?v=HYyVnpy2O9k";
+export const REVIEW_POST_URL =
+  "https://builder.aws.com/project/3Mpqrh3sbSwKMIqLykxmLmmxtQy/stub-a-well-architected-review-showed-my-ai-agents-dollar300-budget-could-reach-dollar700-now-aurora-dsql-refuses-it";
 
 export const SITE_NAME = "Stub";
 export const TITLE = "Stub: the general ledger for agent spend";
@@ -153,7 +155,7 @@ const softwareSchema = {
   ],
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   author: { "@id": `${SITE_URL}/#author` },
-  sameAs: [NPM_URL, GITHUB_URL],
+  sameAs: [NPM_URL, GITHUB_URL, REVIEW_POST_URL],
 };
 
 const websiteSchema = {
