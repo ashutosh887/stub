@@ -23,7 +23,9 @@ const securityHeaders = [
 
 const nextConfig = {
   serverExternalPackages: ["pg", "@aws-sdk/dsql-signer", "@electric-sql/pglite"],
-  outputFileTracingIncludes: { "/**": ["./db/schema.sql", "./db/sandbox-seed.sql"] },
+  outputFileTracingIncludes: {
+    "/**": ["./db/schema.sql", "./db/sandbox-seed.sql", "./assets/fonts/*.ttf"],
+  },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },

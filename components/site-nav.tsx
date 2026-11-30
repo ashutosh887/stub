@@ -40,15 +40,6 @@ export function SiteNav({ current }: { current?: NavKey }) {
         </div>
 
         <div className="flex items-center gap-1">
-          <a
-            href={GITHUB_URL}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Stub on GitHub"
-            className={`hidden rounded-md p-2 text-fg-dim transition-colors hover:text-fg sm:inline-flex ${FOCUS}`}
-          >
-            <FaGithub className="h-5 w-5" />
-          </a>
           <Link
             href="/dashboard"
             aria-current={current === "dashboard" ? "page" : undefined}
@@ -65,6 +56,15 @@ export function SiteNav({ current }: { current?: NavKey }) {
           >
             Try to break it
           </Link>
+          <a
+            href={GITHUB_URL}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Stub on GitHub"
+            className={`ml-1 hidden rounded-md p-2 text-fg-dim transition-colors hover:text-fg sm:inline-flex ${FOCUS}`}
+          >
+            <FaGithub className="h-5 w-5" />
+          </a>
           <MobileMenu current={current} />
         </div>
       </div>

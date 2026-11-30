@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { OgMark } from "@/components/brand-mark";
+import { OG_FONTS, OG_FONT_FAMILY } from "@/lib/og-fonts";
 
 export const alt = "Stub: the general ledger for agent spend";
 export const size = { width: 1200, height: 630 };
@@ -16,7 +17,7 @@ export default async function OpengraphImage() {
         justifyContent: "space-between",
         background: "#ffffff",
         padding: "72px 80px",
-        fontFamily: "sans-serif",
+        fontFamily: OG_FONT_FAMILY,
       }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
@@ -50,6 +51,6 @@ export default async function OpengraphImage() {
         <span style={{ color: "#0f1729" }}>trystub.vercel.app</span>
       </div>
     </div>,
-    { ...size },
+    { ...size, fonts: OG_FONTS },
   );
 }

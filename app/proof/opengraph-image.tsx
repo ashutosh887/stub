@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { OgMark } from "@/components/brand-mark";
+import { OG_FONTS, OG_FONT_FAMILY } from "@/lib/og-fonts";
 import { RACE, dollars, driverName, inWords } from "@/lib/race";
 
 export const alt = "Stub proof: the same race took a budget negative before, and stops at zero now";
@@ -60,7 +61,7 @@ export default async function ProofImage() {
         justifyContent: "space-between",
         background: INK,
         padding: "48px 64px",
-        fontFamily: "sans-serif",
+        fontFamily: OG_FONT_FAMILY,
       }}
     >
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
@@ -184,7 +185,7 @@ export default async function ProofImage() {
         </span>
       </div>
     </div>,
-    { ...size },
+    { ...size, fonts: OG_FONTS },
   );
 }
 

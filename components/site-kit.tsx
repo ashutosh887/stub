@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CopyButton } from "@/components/copy-button";
 import { GITHUB_URL } from "@/config/seo";
 
 export interface Citation {
@@ -180,15 +181,16 @@ export function CodeBlock({
 }) {
   return (
     <figure className="min-w-0">
-      <div className="overflow-hidden rounded-md border border-line bg-surface">
+      <div className="relative overflow-hidden rounded-md border border-line bg-surface">
         {title && (
-          <div className="border-b border-line px-4 py-2 font-mono text-xs text-fg-mute">
+          <div className="border-b border-line px-4 py-2 pr-12 font-mono text-xs text-fg-mute">
             {title}
           </div>
         )}
-        <pre className="overflow-x-auto px-4 py-3.5 font-mono text-[13px] leading-[1.7] text-fg">
+        <pre className="overflow-x-auto py-3.5 pl-4 pr-12 font-mono text-[13px] leading-[1.7] text-fg">
           <code>{children}</code>
         </pre>
+        <CopyButton text={children} className="absolute right-1.5 top-1.5" />
       </div>
       {caption && <figcaption className="mt-2.5 text-sm text-fg-mute">{caption}</figcaption>}
     </figure>

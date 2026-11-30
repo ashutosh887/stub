@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { CopyButton } from "@/components/copy-button";
 import { RaceStatement } from "@/components/race-statement";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
@@ -64,7 +65,10 @@ export default function Home() {
                 <PrimaryLink href="/proof">Try to break it</PrimaryLink>
                 <SecondaryLink href="/dashboard">Open the console</SecondaryLink>
               </div>
-              <p className="mt-6 font-mono text-sm text-fg-mute">npm install trystub</p>
+              <div className="mt-6 inline-flex items-center gap-2 rounded-md border border-line bg-surface py-1 pl-3.5 pr-1 font-mono text-sm text-fg-dim">
+                <span>npm install trystub</span>
+                <CopyButton text="npm install trystub" />
+              </div>
             </div>
             <RaceStatement />
           </div>
