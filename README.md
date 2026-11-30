@@ -11,6 +11,8 @@ would break it.
 Vercel. **Console:** [trystub.vercel.app/dashboard](https://trystub.vercel.app/dashboard) opens
 with the operator's token, or as a guest on sample data kept apart from the live ledger.
 
+**Video:** [the before and after in 90 seconds](https://www.youtube.com/watch?v=HYyVnpy2O9k).
+
 ---
 
 ## What is Stub?

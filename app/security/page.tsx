@@ -11,7 +11,7 @@ import {
   TextLink,
 } from "@/components/site-kit";
 import { REVIEW_GROUPS, file } from "@/config/content";
-import { GITHUB_URL } from "@/config/seo";
+import { GITHUB_URL, VIDEO_URL } from "@/config/seo";
 
 export const dynamic = "force-static";
 
@@ -96,7 +96,9 @@ export default function Security() {
               lived only in application code, and the app connected to the database as admin. This
               page lists what changed and every number measured afterwards. Each one is copied from{" "}
               <TextLink href={RESULTS_URL}>RESULTS.md</TextLink>, and Kiro checked them against the
-              write-up and the review reports.
+              write-up and the review reports.{" "}
+              <TextLink href={VIDEO_URL}>Watch the 90-second video</TextLink> for the before and
+              after.
             </>
           }
         >
@@ -193,6 +195,7 @@ export default function Security() {
           </ul>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <PrimaryLink href="/proof">Test the database yourself</PrimaryLink>
+            <SecondaryLink href={VIDEO_URL}>Watch the video</SecondaryLink>
             <SecondaryLink href={RESULTS_URL}>Read RESULTS.md</SecondaryLink>
           </div>
         </Section>

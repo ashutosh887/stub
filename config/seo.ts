@@ -4,6 +4,7 @@ import sdkPackage from "@/sdk/package.json";
 export const SITE_URL = "https://trystub.vercel.app";
 export const NPM_URL = "https://www.npmjs.com/package/trystub";
 export const GITHUB_URL = "https://github.com/ashutosh887/stub";
+export const VIDEO_URL = "https://www.youtube.com/watch?v=HYyVnpy2O9k";
 export const BLOG_URL =
   "https://ashutosh887.hashnode.dev/building-a-budget-your-ai-agents-physically-cannot-overspend-on-aurora-dsql";
 

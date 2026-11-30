@@ -1,4 +1,4 @@
-import { BLOG_URL, GITHUB_URL, NPM_URL } from "@/config/seo";
+import { BLOG_URL, GITHUB_URL, NPM_URL, VIDEO_URL } from "@/config/seo";
 
 export type NavKey = "home" | "features" | "how" | "security" | "docs" | "proof" | "dashboard";
 
@@ -25,6 +25,7 @@ export const FOOTER_COLUMNS: { head: string; links: NavLink[] }[] = [
       { key: "how", href: "/how-it-works", label: "How it works" },
       { key: "security", href: "/security", label: "Security review" },
       { key: "proof", href: "/proof", label: "Try to break it" },
+      { key: "video", href: VIDEO_URL, label: "Video walkthrough" },
     ],
   },
   {
