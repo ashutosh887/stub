@@ -10,6 +10,10 @@ published verbatim as the body of the matching
 
 ## [Unreleased]
 
+## [2.0.2] - 2026-11-30
+
+No code change. The built `dist` is unchanged.
+
 ### Changed
 
 - The README links the docs, the live proof and the security review on the site. Its "Live
@@ -163,7 +167,8 @@ First public release: a drop-in budget gate for autonomous AI agents.
   payment.
 - Dependency-free. Works anywhere `fetch` exists.
 
-[unreleased]: https://github.com/ashutosh887/stub/compare/sdk-v2.0.1...HEAD
+[unreleased]: https://github.com/ashutosh887/stub/compare/sdk-v2.0.2...HEAD
+[2.0.2]: https://github.com/ashutosh887/stub/compare/sdk-v2.0.1...sdk-v2.0.2
 [2.0.1]: https://github.com/ashutosh887/stub/compare/sdk-v2.0.0...sdk-v2.0.1
 [2.0.0]: https://github.com/ashutosh887/stub/compare/sdk-v1.2.0...sdk-v2.0.0
 [1.2.0]: https://github.com/ashutosh887/stub/compare/sdk-v1.1.0...sdk-v1.2.0
