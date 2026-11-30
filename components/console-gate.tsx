@@ -1,7 +1,7 @@
 import { AdminLogin } from "@/components/admin-login";
 import { GuestSignIn } from "@/components/guest-access";
 import { SiteFooter } from "@/components/site-footer";
-import { CodeBlock, SecondaryLink, TextLink } from "@/components/site-kit";
+import { CodeBlock, Mono, SecondaryLink, TextLink } from "@/components/site-kit";
 import { SiteNav } from "@/components/site-nav";
 import { GITHUB_URL } from "@/config/seo";
 
@@ -16,80 +16,72 @@ export function ConsoleGate() {
     <>
       <SiteNav current="dashboard" />
       <main className="border-b border-line bg-surface">
-        <div className="mx-auto grid max-w-6xl gap-12 px-4 pt-14 pb-20 sm:px-6 sm:pt-20 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16">
-          <div className="min-w-0">
-            <h1 className="max-w-2xl text-4xl font-semibold leading-[1.1] tracking-[-0.02em] text-fg sm:text-5xl">
-              This console belongs to the operator.
-            </h1>
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-fg-dim">
-              It shows a live ledger&apos;s balances, entries and policies, and it can freeze agents
-              and change budgets. So in production it opens only with the operator&apos;s token.
-              Without one, there are three ways in.
-            </p>
-
-            <div className="mt-10 space-y-4">
-              <section
-                aria-labelledby="gate-guest"
-                className="rounded-lg border border-fg bg-ink p-6 sm:p-8"
-              >
-                <h2 id="gate-guest" className="text-xl font-semibold text-fg">
-                  Continue as a guest
-                </h2>
-                <p className="mt-2 max-w-xl leading-relaxed text-fg-dim">
-                  The same console, every page and button, on sample agents. Spend, trip a limit,
-                  freeze an agent, run the drills. Guests work on sample data kept apart from the
-                  live ledger, so nothing you press reaches it.
-                </p>
-                <div className="mt-5 w-fit">
-                  <GuestSignIn />
-                </div>
-              </section>
-
-              <section
-                aria-labelledby="gate-proof"
-                className="rounded-lg border border-line bg-ink p-6 sm:p-8"
-              >
-                <h2 id="gate-proof" className="text-xl font-semibold text-fg">
-                  Test the guarantee on production
-                </h2>
-                <p className="mt-2 max-w-xl leading-relaxed text-fg-dim">
-                  Six statements try to overspend a budget or rewrite the ledger, sent as the
-                  app&apos;s own database role. Aurora DSQL answers each one, and nothing persists.
-                </p>
-                <div className="mt-5">
-                  <SecondaryLink href="/proof">Try to break it</SecondaryLink>
-                </div>
-              </section>
-
-              <section
-                aria-labelledby="gate-local"
-                className="rounded-lg border border-line bg-ink p-6 sm:p-8"
-              >
-                <h2 id="gate-local" className="text-xl font-semibold text-fg">
-                  Run the whole console yourself
-                </h2>
-                <p className="mt-2 max-w-xl leading-relaxed text-fg-dim">
-                  On local Postgres the console opens without a token, with sample agents and the
-                  same CHECK constraints as production. You need Docker and Node, not an AWS
-                  account.
-                </p>
-                <div className="mt-5">
-                  <CodeBlock caption="Then open http://localhost:3000/dashboard.">
-                    {LOCAL_RUN}
-                  </CodeBlock>
-                </div>
-                <p className="mt-4 text-[15px] text-fg-dim">
-                  <TextLink href="/docs#deploy">The docs</TextLink> cover the Aurora DSQL path too.
-                </p>
-              </section>
-            </div>
+        <div className="mx-auto max-w-3xl px-4 pt-14 pb-20 sm:px-6 sm:pt-20">
+          <h1 className="text-4xl font-semibold leading-[1.1] tracking-[-0.02em] text-fg sm:text-5xl">
+            Try the console as a guest
+          </h1>
+          <p className="mt-5 text-lg leading-relaxed text-fg-dim">
+            Every page and button of the operator console, on sample agents. Spend, trip a limit,
+            freeze an agent, run the drills. Guests get a sample ledger kept apart from the live
+            one, so nothing you press reaches it. No sign-up and no token.
+          </p>
+          <div className="mt-8 w-fit">
+            <GuestSignIn />
           </div>
 
-          <aside className="lg:pt-2">
-            <div className="rounded-lg border border-line bg-ink p-6 shadow-sm lg:sticky lg:top-24">
+          <h2 className="mt-16 text-sm font-semibold uppercase tracking-wide text-fg-dim">
+            Other ways to check it
+          </h2>
+          <div className="mt-4 space-y-4">
+            <section
+              aria-labelledby="gate-proof"
+              className="rounded-lg border border-line bg-ink p-6 sm:p-8"
+            >
+              <h3 id="gate-proof" className="text-xl font-semibold text-fg">
+                Test the guarantee on production
+              </h3>
+              <p className="mt-2 leading-relaxed text-fg-dim">
+                Six statements try to overspend a budget or rewrite the ledger, sent as the
+                app&apos;s own database role. Aurora DSQL answers each one, and nothing persists.
+              </p>
+              <div className="mt-5">
+                <SecondaryLink href="/proof">Try to break it</SecondaryLink>
+              </div>
+            </section>
+
+            <section
+              aria-labelledby="gate-local"
+              className="rounded-lg border border-line bg-ink p-6 sm:p-8"
+            >
+              <h3 id="gate-local" className="text-xl font-semibold text-fg">
+                Run the whole console yourself
+              </h3>
+              <p className="mt-2 leading-relaxed text-fg-dim">
+                On local Postgres the console opens without a token, with sample agents and the same
+                CHECK constraints as production. You need Docker and Node, not an AWS account.
+              </p>
+              <div className="mt-5">
+                <CodeBlock caption="Then open http://localhost:3000/dashboard.">
+                  {LOCAL_RUN}
+                </CodeBlock>
+              </div>
+            </section>
+          </div>
+
+          <section aria-labelledby="gate-operator" className="mt-16 border-t border-line pt-10">
+            <h2 id="gate-operator" className="text-xl font-semibold text-fg">
+              Operator sign-in
+            </h2>
+            <p className="mt-2 leading-relaxed text-fg-dim">
+              For the person who runs a Stub server. The token is the <Mono>ADMIN_TOKEN</Mono> you
+              set when you deploy your own, as in{" "}
+              <TextLink href="/docs#deploy">Deploy on Aurora DSQL</TextLink>. This server&apos;s
+              token stays with its operator, because it can move real budgets.
+            </p>
+            <div className="mt-6 max-w-sm">
               <AdminLogin />
             </div>
-          </aside>
+          </section>
         </div>
       </main>
       <SiteFooter />

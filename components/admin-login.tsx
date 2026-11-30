@@ -35,11 +35,7 @@ export function AdminLogin() {
 
   return (
     <div>
-      <h2 className="text-xl font-semibold text-fg">Operator sign-in</h2>
-      <p className="mt-2 text-sm leading-relaxed text-fg-dim">
-        Enter the admin token to manage budgets, policies and agents.
-      </p>
-      <form onSubmit={submit} className="mt-5 flex flex-col gap-3">
+      <form onSubmit={submit} className="flex flex-col gap-3">
         <Field label="Admin token">
           <input
             type="password"
