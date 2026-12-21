@@ -179,7 +179,7 @@ function table(results) {
 }
 
 function cell(text) {
-  return String(text).replace(/\|/g, "\\|").replace(/\r?\n/g, " ");
+  return String(text).replace(/\\/g, "\\\\").replace(/\|/g, "\\|").replace(/\r?\n/g, " ");
 }
 
 function summary(markdown) {
