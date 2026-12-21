@@ -12,7 +12,7 @@
         "name": "Marketing",
         "balance_micro": "199180000",
         "cap_micro": "200000000",
-        "last_entry_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "last_entry_hash": "[redacted]",
         "created_at": "2026-06-29T09:24:24.152Z",
         "frozen": null,
         "velocity_limit_micro": null,
@@ -26,7 +26,7 @@
         "name": "coding-agent",
         "balance_micro": "71500000",
         "cap_micro": "100000000",
-        "last_entry_hash": "5f2b96a29b00e1f12049006163f5df6cd730db305143dd7dfd9ceeb90b4e3b83",
+        "last_entry_hash": "[redacted]",
         "created_at": "2026-06-29T09:24:24.929Z",
         "frozen": false,
         "velocity_limit_micro": null,
@@ -40,7 +40,7 @@
         "name": "drill-stress",
         "balance_micro": "1000000",
         "cap_micro": "1000000",
-        "last_entry_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "last_entry_hash": "[redacted]",
         "created_at": "2026-11-26T17:58:37.309Z",
         "frozen": null,
         "velocity_limit_micro": null,
@@ -54,7 +54,7 @@
         "name": "Northwind AI",
         "balance_micro": "470680000",
         "cap_micro": "500000000",
-        "last_entry_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "last_entry_hash": "[redacted]",
         "created_at": "2026-06-29T09:24:23.886Z",
         "frozen": null,
         "velocity_limit_micro": null,
@@ -68,7 +68,7 @@
         "name": "drill-missing-guard",
         "balance_micro": "2000000",
         "cap_micro": "2000000",
-        "last_entry_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "last_entry_hash": "[redacted]",
         "created_at": "2026-11-26T17:58:38.892Z",
         "frozen": null,
         "velocity_limit_micro": null,
@@ -82,7 +82,7 @@
         "name": "research-agent",
         "balance_micro": "49180000",
         "cap_micro": "50000000",
-        "last_entry_hash": "7b3375b67a33d23b67bad1141ecd41e69d10fc32cf5d833971db0455ecfed4df",
+        "last_entry_hash": "[redacted]",
         "created_at": "2026-06-29T09:24:24.669Z",
         "frozen": null,
         "velocity_limit_micro": "1500000",
@@ -96,7 +96,7 @@
         "name": "drill-agent-unattended",
         "balance_micro": "1000000",
         "cap_micro": "1000000",
-        "last_entry_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "last_entry_hash": "[redacted]",
         "created_at": "2026-11-26T17:58:38.402Z",
         "frozen": null,
         "velocity_limit_micro": null,
@@ -110,7 +110,7 @@
         "name": "drill-vendor",
         "balance_micro": "0",
         "cap_micro": null,
-        "last_entry_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "last_entry_hash": "[redacted]",
         "created_at": "2026-11-26T17:58:39.389Z",
         "frozen": null,
         "velocity_limit_micro": null,
@@ -124,7 +124,7 @@
         "name": "Engineering",
         "balance_micro": "271500000",
         "cap_micro": "300000000",
-        "last_entry_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "last_entry_hash": "[redacted]",
         "created_at": "2026-06-29T09:24:24.409Z",
         "frozen": null,
         "velocity_limit_micro": null,
@@ -138,7 +138,7 @@
         "name": "Data API (x402)",
         "balance_micro": "6020000",
         "cap_micro": null,
-        "last_entry_hash": "aee44bb161f29b51ee393a26f33a0f311d3895ede7259641b926a0c8f3b4fb9a",
+        "last_entry_hash": "[redacted]",
         "created_at": "2026-06-29T09:24:25.200Z",
         "frozen": null,
         "velocity_limit_micro": null,
@@ -152,7 +152,7 @@
         "name": "drill-recursion-cap",
         "balance_micro": "1500000",
         "cap_micro": "1500000",
-        "last_entry_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "last_entry_hash": "[redacted]",
         "created_at": "2026-11-26T17:58:37.907Z",
         "frozen": null,
         "velocity_limit_micro": null,
@@ -166,7 +166,7 @@
         "name": "LLM tokens",
         "balance_micro": "23300000",
         "cap_micro": null,
-        "last_entry_hash": "ff544c645b4c1f767c89d015f2bc60e5d50630ba85df52f7011a68b03a3974e9",
+        "last_entry_hash": "[redacted]",
         "created_at": "2026-06-29T09:24:25.457Z",
         "frozen": null,
         "velocity_limit_micro": null,
@@ -179,7 +179,7 @@
         "id": "2dca0fc7-4e06-42eb-bc3c-fe56276fdd10",
         "account_id": "6183dfd7-a1cd-4903-a9ba-77d90d89f590",
         "name": "demo-agent-1795717307357",
-        "api_key_hash": "19917ba54286c51b69b9e87f0ed3d02ff8a7dd2c4a3e4459c4cc1254a623d7c3",
+        "api_key_hash": "[redacted]",
         "created_at": "2026-11-26T18:21:47.515Z",
         "api_key_preview": "77yR"
       },
@@ -187,7 +187,7 @@
         "id": "9281e207-1aa0-41bb-9723-e0d3013c5588",
         "account_id": "6183dfd7-a1cd-4903-a9ba-77d90d89f590",
         "name": "demo-agent-1795713757239",
-        "api_key_hash": "469293e30aeb23cca2368c76b76f204d669dce517a25107270be1858696026ed",
+        "api_key_hash": "[redacted]",
         "created_at": "2026-11-26T17:22:37.394Z",
         "api_key_preview": "z1wE"
       }
@@ -651,7 +651,7 @@
           "merchant": "x402://data-api-x402-",
           "amountUsd": "0.20"
         },
-        "prev_hash": "1b21e4b2eec2fb15e3b5e8c4ebd4bdd0ac080a765ef1c5b99a230e9dbf3a7022",
+        "prev_hash": "[redacted]",
         "hash": "16439e4ba109910e0b41ade3599207a2ac6ca714fafc432fd76a7e197b31685d",
         "created_at": "2026-06-29T09:24:32.467Z",
         "cost_center": "Customer: Acme",
@@ -675,7 +675,7 @@
           "merchant": "x402://data-api-x402-",
           "amountUsd": "0.16"
         },
-        "prev_hash": "d8f66ff49691b16724b550f828111b79d574a9d45ab576a915ce7c95b6388c98",
+        "prev_hash": "[redacted]",
         "hash": "20c4874c11f88d135682b163ccfb7b0a40c7a3861b90e14aeeea9d814b435241",
         "created_at": "2026-06-29T09:24:48.231Z",
         "cost_center": "Marketing",
@@ -696,7 +696,7 @@
           "network": "base-sepolia",
           "priceUsd": "0.40"
         },
-        "prev_hash": "117e07c0a0dd69f01b4ef6c54d0d51aa91e1901cc01d5ac10173b01dee81f4f4",
+        "prev_hash": "[redacted]",
         "hash": "68307f704c29b233557fc3c779cefe4789a8b13831a8374ae132761f65b0bea2",
         "created_at": "2026-11-26T18:21:52.212Z",
         "cost_center": null,
@@ -717,7 +717,7 @@
           "network": "base-sepolia",
           "priceUsd": "0.40"
         },
-        "prev_hash": "d5e983dfcaa00babe30b2d38968ec2b9852c913285912c6cf302334455ca2a5f",
+        "prev_hash": "[redacted]",
         "hash": "9cb5056acd1352a67cf2971a05fa73028b229c521b439218820dd3cc78a6d32d",
         "created_at": "2026-11-26T18:21:54.308Z",
         "cost_center": null,
@@ -738,7 +738,7 @@
           "network": "base-sepolia",
           "priceUsd": "0.40"
         },
-        "prev_hash": "6b83438569ece795d75b3c7d1823b92bfda6eedfef2d1ede38da1602f0a4f776",
+        "prev_hash": "[redacted]",
         "hash": "40466b70ed86003aa301ec146e06be2e49b6720fac987db3e710244cac5d41c5",
         "created_at": "2026-11-26T17:22:38.196Z",
         "cost_center": null,
@@ -762,7 +762,7 @@
           "merchant": "x402://llm-tokens",
           "amountUsd": "1.40"
         },
-        "prev_hash": "a5351a29d2fb4df828313a980586121c7ffb924b4765a7ed841bce9c57155a7f",
+        "prev_hash": "[redacted]",
         "hash": "821f19235d2063168af8fc03dfe1ce94597597e880ed0abf0ef5b78717b10411",
         "created_at": "2026-06-29T09:25:03.159Z",
         "cost_center": "Engineering",
@@ -786,7 +786,7 @@
           "merchant": "x402://data-api-x402-",
           "amountUsd": "0.04"
         },
-        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "prev_hash": "[redacted]",
         "hash": "1b21e4b2eec2fb15e3b5e8c4ebd4bdd0ac080a765ef1c5b99a230e9dbf3a7022",
         "created_at": "2026-06-29T09:24:28.590Z",
         "cost_center": "Marketing",
@@ -810,7 +810,7 @@
           "merchant": "x402://llm-tokens",
           "amountUsd": "6.80"
         },
-        "prev_hash": "dc72a0559a1e78d6df4f7a3655ba2fee57835f8ed77d9ea552d0bd32cbcb9047",
+        "prev_hash": "[redacted]",
         "hash": "591b713e052e12d38d5381108267e63dc5372bccc202c80005cb67a0490716c4",
         "created_at": "2026-06-29T09:24:59.433Z",
         "cost_center": "Feature: Billing",
@@ -831,7 +831,7 @@
           "network": "base-sepolia",
           "priceUsd": "0.40"
         },
-        "prev_hash": "5c33d6b0a7305f3be22973e2d9d8ea17aa94709322a690ca8473623f34a32f7b",
+        "prev_hash": "[redacted]",
         "hash": "117e07c0a0dd69f01b4ef6c54d0d51aa91e1901cc01d5ac10173b01dee81f4f4",
         "created_at": "2026-11-26T18:21:51.490Z",
         "cost_center": null,
@@ -852,7 +852,7 @@
           "network": "base-sepolia",
           "priceUsd": "0.40"
         },
-        "prev_hash": "5eb0c8dcb3bb2c2a370449ef5413629469026b90ef8a0ebb2d4c65f0128fe0e8",
+        "prev_hash": "[redacted]",
         "hash": "772b7d2c8130e5211648f059ed97f0c30aa030dedd882d825aada577465136ad",
         "created_at": "2026-11-26T18:21:52.926Z",
         "cost_center": null,
@@ -869,7 +869,7 @@
         "user_id": null,
         "intent": "batch enrichment (estimated)",
         "receipt": null,
-        "prev_hash": "d07af32e2939b4e3e203ba3cc96f7ccc991dd29bf599b67ca6443e15b266c19a",
+        "prev_hash": "[redacted]",
         "hash": "6b83438569ece795d75b3c7d1823b92bfda6eedfef2d1ede38da1602f0a4f776",
         "created_at": "2026-06-29T09:25:29.850Z",
         "cost_center": "Marketing",
@@ -893,7 +893,7 @@
           "merchant": "x402://llm-tokens",
           "amountUsd": "4.50"
         },
-        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "prev_hash": "[redacted]",
         "hash": "420acacefd749959aa59674e31514dcd486774b8e32d875a89d97ce4ac1d61a3",
         "created_at": "2026-06-29T09:24:52.099Z",
         "cost_center": "Feature: Search",
@@ -914,7 +914,7 @@
           "network": "base-sepolia",
           "priceUsd": "0.40"
         },
-        "prev_hash": "52e95e683f2be02e05838d3d6a619e83c0e681d5f1cf1b52cc8430b49b0e6233",
+        "prev_hash": "[redacted]",
         "hash": "d5e983dfcaa00babe30b2d38968ec2b9852c913285912c6cf302334455ca2a5f",
         "created_at": "2026-11-26T18:21:53.619Z",
         "cost_center": null,
@@ -938,7 +938,7 @@
           "merchant": "x402://llm-tokens",
           "amountUsd": "2.60"
         },
-        "prev_hash": "6fe58dd4828cc39d77d2c5c7953ff494825cd2aac693374134bc43c127bcb0b8",
+        "prev_hash": "[redacted]",
         "hash": "2baf837f8039cd35f8086235adc8624443c224c34f6d9ae48fa9f4189060e7cb",
         "created_at": "2026-06-29T09:25:14.114Z",
         "cost_center": "Feature: Search",
@@ -959,7 +959,7 @@
           "network": "base-sepolia",
           "priceUsd": "0.40"
         },
-        "prev_hash": "772b7d2c8130e5211648f059ed97f0c30aa030dedd882d825aada577465136ad",
+        "prev_hash": "[redacted]",
         "hash": "e18f95740df26a03bb1cb352ee6f94c4f87016988fd74fe64407f785438a25db",
         "created_at": "2026-11-26T18:21:53.619Z",
         "cost_center": null,
@@ -980,7 +980,7 @@
           "network": "base-sepolia",
           "priceUsd": "0.40"
         },
-        "prev_hash": "6de8f6c0cd5acfbc78794f1ce990c7ea07767be6ba3cf5c9656232ea0f580f4b",
+        "prev_hash": "[redacted]",
         "hash": "5eb0c8dcb3bb2c2a370449ef5413629469026b90ef8a0ebb2d4c65f0128fe0e8",
         "created_at": "2026-11-26T18:21:52.212Z",
         "cost_center": null,
@@ -1004,7 +1004,7 @@
           "merchant": "x402://data-api-x402-",
           "amountUsd": "0.20"
         },
-        "prev_hash": "98e264fe6c0982f8a6a506a633ec8c41bfe7a9d2837ac2b55c2a667af56d0fdd",
+        "prev_hash": "[redacted]",
         "hash": "43eb995add4e3623a1bf72856f6cf01d0ecdf6b33809668f5ac19fab03c12862",
         "created_at": "2026-06-29T09:24:32.467Z",
         "cost_center": "Customer: Acme",
@@ -1028,7 +1028,7 @@
           "merchant": "x402://data-api-x402-",
           "amountUsd": "0.08"
         },
-        "prev_hash": "89d120847d592103cd37ec20385f28ce6b9e52c334561b6cbdf48359ce017ec2",
+        "prev_hash": "[redacted]",
         "hash": "4d0180d92c915ff877664f790cb186ceecdcd2a28cff8b7b6b8bc5035c295925",
         "created_at": "2026-06-29T09:24:44.313Z",
         "cost_center": "Customer: Acme",
@@ -1052,7 +1052,7 @@
           "merchant": "x402://llm-tokens",
           "amountUsd": "1.40"
         },
-        "prev_hash": "591b713e052e12d38d5381108267e63dc5372bccc202c80005cb67a0490716c4",
+        "prev_hash": "[redacted]",
         "hash": "1d1cfd780421e0edce88946be1367a3d3496fa5b0ce238f20c946fa35717eccd",
         "created_at": "2026-06-29T09:25:03.159Z",
         "cost_center": "Engineering",
@@ -1073,7 +1073,7 @@
           "network": "base-sepolia",
           "priceUsd": "0.40"
         },
-        "prev_hash": "9cb5056acd1352a67cf2971a05fa73028b229c521b439218820dd3cc78a6d32d",
+        "prev_hash": "[redacted]",
         "hash": "5775b8366d3263ca1f4dd485fc881ce59dc3b8869a5fbd56f257c0c9c281cd9b",
         "created_at": "2026-11-26T18:21:56.087Z",
         "cost_center": null,
@@ -1094,7 +1094,7 @@
           "network": "base-sepolia",
           "priceUsd": "0.40"
         },
-        "prev_hash": "de663b2ef846a95d18599a307e3947f667beb2b8b7136b941759ab2c286b0b8a",
+        "prev_hash": "[redacted]",
         "hash": "6de8f6c0cd5acfbc78794f1ce990c7ea07767be6ba3cf5c9656232ea0f580f4b",
         "created_at": "2026-11-26T18:21:51.490Z",
         "cost_center": null,
@@ -1115,7 +1115,7 @@
           "network": "base-sepolia",
           "priceUsd": "0.40"
         },
-        "prev_hash": "0cd40dddb4644f0b6cac55403e742fcd761aa40d989d554c7e7ed68190db1b96",
+        "prev_hash": "[redacted]",
         "hash": "016764524f3fafd2864c75d7417a8866c787c1f2051539f9d455a9179a6748a3",
         "created_at": "2026-11-26T17:22:38.196Z",
         "cost_center": null,
@@ -1139,7 +1139,7 @@
           "merchant": "x402://llm-tokens",
           "amountUsd": "2.60"
         },
-        "prev_hash": "ea4c0040c038b10faa866fe25ada277cb2e4e305482ab23a53c62fa4ceae6245",
+        "prev_hash": "[redacted]",
         "hash": "fd05c30ab27f3d6d1c9ceb6d44c62eb9f0422e452cadf5a52f52d19990c75926",
         "created_at": "2026-06-29T09:25:14.114Z",
         "cost_center": "Feature: Search",
@@ -1163,7 +1163,7 @@
           "merchant": "x402://llm-tokens",
           "amountUsd": "0.90"
         },
-        "prev_hash": "bda280d30774e36615fc5917cd5c0acf64aa942a65900fbe77401962ad840c8b",
+        "prev_hash": "[redacted]",
         "hash": "6fe58dd4828cc39d77d2c5c7953ff494825cd2aac693374134bc43c127bcb0b8",
         "created_at": "2026-06-29T09:25:10.445Z",
         "cost_center": "Engineering",
@@ -1184,7 +1184,7 @@
           "network": "base-sepolia",
           "priceUsd": "0.40"
         },
-        "prev_hash": "8b4c7b71c12ff1badc676d5f842bda371f245d2dcaa0da20d111a109c1db06eb",
+        "prev_hash": "[redacted]",
         "hash": "de663b2ef846a95d18599a307e3947f667beb2b8b7136b941759ab2c286b0b8a",
         "created_at": "2026-11-26T18:21:50.753Z",
         "cost_center": null,
@@ -1205,7 +1205,7 @@
           "network": "base-sepolia",
           "priceUsd": "0.40"
         },
-        "prev_hash": "40466b70ed86003aa301ec146e06be2e49b6720fac987db3e710244cac5d41c5",
+        "prev_hash": "[redacted]",
         "hash": "facc4d63c7ed144adf39b0b2c091d1d6fc6c9998eff63dc66342a074758fecc7",
         "created_at": "2026-11-26T18:21:48.314Z",
         "cost_center": null,
@@ -1226,7 +1226,7 @@
           "network": "base-sepolia",
           "priceUsd": "0.40"
         },
-        "prev_hash": "e18f95740df26a03bb1cb352ee6f94c4f87016988fd74fe64407f785438a25db",
+        "prev_hash": "[redacted]",
         "hash": "b914016c500e2ad1a0529527dd9c1abde1192a6659c664e41b427602f50eedc4",
         "created_at": "2026-11-26T18:21:54.308Z",
         "cost_center": null,
@@ -1250,7 +1250,7 @@
           "merchant": "x402://data-api-x402-",
           "amountUsd": "0.04"
         },
-        "prev_hash": "16439e4ba109910e0b41ade3599207a2ac6ca714fafc432fd76a7e197b31685d",
+        "prev_hash": "[redacted]",
         "hash": "3a7ebe347a02121aa03f97d41c9f1041726e69421fad0e4ae51629a5eddcb2b9",
         "created_at": "2026-06-29T09:24:36.369Z",
         "cost_center": "Marketing",
@@ -1274,7 +1274,7 @@
           "merchant": "x402://data-api-x402-",
           "amountUsd": "0.16"
         },
-        "prev_hash": "4d0180d92c915ff877664f790cb186ceecdcd2a28cff8b7b6b8bc5035c295925",
+        "prev_hash": "[redacted]",
         "hash": "d07af32e2939b4e3e203ba3cc96f7ccc991dd29bf599b67ca6443e15b266c19a",
         "created_at": "2026-06-29T09:24:48.231Z",
         "cost_center": "Marketing",
@@ -1295,7 +1295,7 @@
           "network": "base-sepolia",
           "priceUsd": "0.40"
         },
-        "prev_hash": "016764524f3fafd2864c75d7417a8866c787c1f2051539f9d455a9179a6748a3",
+        "prev_hash": "[redacted]",
         "hash": "1ad81660f1dfe467eb138915fa25c75810e412a0969cb33ebda173bbb90b326d",
         "created_at": "2026-11-26T18:21:48.314Z",
         "cost_center": null,
@@ -1319,7 +1319,7 @@
           "merchant": "x402://llm-tokens",
           "amountUsd": "2.10"
         },
-        "prev_hash": "feab4d87721c83b7447b7895ccbbdc254ac33a34c287ff7faeb4c473e903eb71",
+        "prev_hash": "[redacted]",
         "hash": "dc72a0559a1e78d6df4f7a3655ba2fee57835f8ed77d9ea552d0bd32cbcb9047",
         "created_at": "2026-06-29T09:24:55.764Z",
         "cost_center": "Engineering",
@@ -1340,7 +1340,7 @@
           "network": "base-sepolia",
           "priceUsd": "0.40"
         },
-        "prev_hash": "1ad81660f1dfe467eb138915fa25c75810e412a0969cb33ebda173bbb90b326d",
+        "prev_hash": "[redacted]",
         "hash": "f6deaa4132df8f3b16099111e29d58e45cdbd906dc800a84ca7daa1a8ec5ccae",
         "created_at": "2026-11-26T18:21:49.382Z",
         "cost_center": null,
@@ -1361,7 +1361,7 @@
           "network": "base-sepolia",
           "priceUsd": "0.40"
         },
-        "prev_hash": "6fddb3f84adb88eafb71835eb86abd5875f27aa420bdf8d8982520a424a01002",
+        "prev_hash": "[redacted]",
         "hash": "aee44bb161f29b51ee393a26f33a0f311d3895ede7259641b926a0c8f3b4fb9a",
         "created_at": "2026-11-26T18:21:57.465Z",
         "cost_center": null,
@@ -1385,7 +1385,7 @@
           "merchant": "x402://data-api-x402-",
           "amountUsd": "0.08"
         },
-        "prev_hash": "7a378d86353c5f57cd8bddf531c6bd958209530d26e5d4c2492861556ddf5930",
+        "prev_hash": "[redacted]",
         "hash": "d8f66ff49691b16724b550f828111b79d574a9d45ab576a915ce7c95b6388c98",
         "created_at": "2026-06-29T09:24:44.313Z",
         "cost_center": "Customer: Acme",
@@ -1409,7 +1409,7 @@
           "merchant": "x402://llm-tokens",
           "amountUsd": "1.75"
         },
-        "prev_hash": "2baf837f8039cd35f8086235adc8624443c224c34f6d9ae48fa9f4189060e7cb",
+        "prev_hash": "[redacted]",
         "hash": "0cd40dddb4644f0b6cac55403e742fcd761aa40d989d554c7e7ed68190db1b96",
         "created_at": "2026-06-29T09:25:17.784Z",
         "cost_center": "Engineering",
@@ -1430,7 +1430,7 @@
           "network": "base-sepolia",
           "priceUsd": "0.40"
         },
-        "prev_hash": "5775b8366d3263ca1f4dd485fc881ce59dc3b8869a5fbd56f257c0c9c281cd9b",
+        "prev_hash": "[redacted]",
         "hash": "6fddb3f84adb88eafb71835eb86abd5875f27aa420bdf8d8982520a424a01002",
         "created_at": "2026-11-26T18:21:56.825Z",
         "cost_center": null,
@@ -1454,7 +1454,7 @@
           "merchant": "x402://llm-tokens",
           "amountUsd": "2.10"
         },
-        "prev_hash": "420acacefd749959aa59674e31514dcd486774b8e32d875a89d97ce4ac1d61a3",
+        "prev_hash": "[redacted]",
         "hash": "aedcaf9279cce92e78be47d28307b6d7df2fda90e25f76bb08f555c56e9bdacd",
         "created_at": "2026-06-29T09:24:55.764Z",
         "cost_center": "Engineering",
@@ -1475,7 +1475,7 @@
           "network": "base-sepolia",
           "priceUsd": "0.40"
         },
-        "prev_hash": "ee3a6fe5e06c72c124d6d4b55ca8053c583ac9e7f1d9a62a86265d8c8bc3a732",
+        "prev_hash": "[redacted]",
         "hash": "5c33d6b0a7305f3be22973e2d9d8ea17aa94709322a690ca8473623f34a32f7b",
         "created_at": "2026-11-26T18:21:50.753Z",
         "cost_center": null,
@@ -1496,7 +1496,7 @@
           "network": "base-sepolia",
           "priceUsd": "0.40"
         },
-        "prev_hash": "aff1f521f1d196222a066a82685b9cf5b1f5eaafa7894df5bb4e09192175b339",
+        "prev_hash": "[redacted]",
         "hash": "ee3a6fe5e06c72c124d6d4b55ca8053c583ac9e7f1d9a62a86265d8c8bc3a732",
         "created_at": "2026-11-26T18:21:50.124Z",
         "cost_center": null,
@@ -1517,7 +1517,7 @@
           "network": "base-sepolia",
           "priceUsd": "0.40"
         },
-        "prev_hash": "30c5fc4c7825612d625b67574642aaa116c53c2fb84b00bc2b6b4582763a33ad",
+        "prev_hash": "[redacted]",
         "hash": "5f2b96a29b00e1f12049006163f5df6cd730db305143dd7dfd9ceeb90b4e3b83",
         "created_at": "2026-11-26T18:21:57.465Z",
         "cost_center": null,
@@ -1538,7 +1538,7 @@
           "network": "base-sepolia",
           "priceUsd": "0.40"
         },
-        "prev_hash": "68307f704c29b233557fc3c779cefe4789a8b13831a8374ae132761f65b0bea2",
+        "prev_hash": "[redacted]",
         "hash": "52e95e683f2be02e05838d3d6a619e83c0e681d5f1cf1b52cc8430b49b0e6233",
         "created_at": "2026-11-26T18:21:52.926Z",
         "cost_center": null,
@@ -1559,7 +1559,7 @@
           "network": "base-sepolia",
           "priceUsd": "0.40"
         },
-        "prev_hash": "facc4d63c7ed144adf39b0b2c091d1d6fc6c9998eff63dc66342a074758fecc7",
+        "prev_hash": "[redacted]",
         "hash": "aff1f521f1d196222a066a82685b9cf5b1f5eaafa7894df5bb4e09192175b339",
         "created_at": "2026-11-26T18:21:49.382Z",
         "cost_center": null,
@@ -1583,7 +1583,7 @@
           "merchant": "x402://data-api-x402-",
           "amountUsd": "0.04"
         },
-        "prev_hash": "43eb995add4e3623a1bf72856f6cf01d0ecdf6b33809668f5ac19fab03c12862",
+        "prev_hash": "[redacted]",
         "hash": "c69bbc29d8284c7fbe7958b50b54e6f55a3d29fb30e3580ec66f4768060c0efd",
         "created_at": "2026-06-29T09:24:36.369Z",
         "cost_center": "Marketing",
@@ -1607,7 +1607,7 @@
           "merchant": "x402://llm-tokens",
           "amountUsd": "0.90"
         },
-        "prev_hash": "47e334a20efd0ff329c4826babe72754474d552d58e2847ce0b9dc26d5830119",
+        "prev_hash": "[redacted]",
         "hash": "ea4c0040c038b10faa866fe25ada277cb2e4e305482ab23a53c62fa4ceae6245",
         "created_at": "2026-06-29T09:25:10.445Z",
         "cost_center": "Engineering",
@@ -1624,7 +1624,7 @@
         "user_id": null,
         "intent": "batch enrichment (estimated)",
         "receipt": null,
-        "prev_hash": "20c4874c11f88d135682b163ccfb7b0a40c7a3861b90e14aeeea9d814b435241",
+        "prev_hash": "[redacted]",
         "hash": "7b3375b67a33d23b67bad1141ecd41e69d10fc32cf5d833971db0455ecfed4df",
         "created_at": "2026-06-29T09:25:29.850Z",
         "cost_center": "Marketing",
@@ -1648,7 +1648,7 @@
           "merchant": "x402://data-api-x402-",
           "amountUsd": "0.12"
         },
-        "prev_hash": "3a7ebe347a02121aa03f97d41c9f1041726e69421fad0e4ae51629a5eddcb2b9",
+        "prev_hash": "[redacted]",
         "hash": "89d120847d592103cd37ec20385f28ce6b9e52c334561b6cbdf48359ce017ec2",
         "created_at": "2026-06-29T09:24:40.293Z",
         "cost_center": "Feature: Pricing",
@@ -1672,7 +1672,7 @@
           "merchant": "x402://data-api-x402-",
           "amountUsd": "0.12"
         },
-        "prev_hash": "c69bbc29d8284c7fbe7958b50b54e6f55a3d29fb30e3580ec66f4768060c0efd",
+        "prev_hash": "[redacted]",
         "hash": "7a378d86353c5f57cd8bddf531c6bd958209530d26e5d4c2492861556ddf5930",
         "created_at": "2026-06-29T09:24:40.293Z",
         "cost_center": "Feature: Pricing",
@@ -1696,7 +1696,7 @@
           "merchant": "x402://llm-tokens",
           "amountUsd": "3.25"
         },
-        "prev_hash": "1d1cfd780421e0edce88946be1367a3d3496fa5b0ce238f20c946fa35717eccd",
+        "prev_hash": "[redacted]",
         "hash": "bda280d30774e36615fc5917cd5c0acf64aa942a65900fbe77401962ad840c8b",
         "created_at": "2026-06-29T09:25:06.793Z",
         "cost_center": "Feature: Billing",
@@ -1720,7 +1720,7 @@
           "merchant": "x402://data-api-x402-",
           "amountUsd": "0.04"
         },
-        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "prev_hash": "[redacted]",
         "hash": "98e264fe6c0982f8a6a506a633ec8c41bfe7a9d2837ac2b55c2a667af56d0fdd",
         "created_at": "2026-06-29T09:24:28.590Z",
         "cost_center": "Marketing",
@@ -1744,7 +1744,7 @@
           "merchant": "x402://llm-tokens",
           "amountUsd": "3.25"
         },
-        "prev_hash": "821f19235d2063168af8fc03dfe1ce94597597e880ed0abf0ef5b78717b10411",
+        "prev_hash": "[redacted]",
         "hash": "47e334a20efd0ff329c4826babe72754474d552d58e2847ce0b9dc26d5830119",
         "created_at": "2026-06-29T09:25:06.793Z",
         "cost_center": "Feature: Billing",
@@ -1765,7 +1765,7 @@
           "network": "base-sepolia",
           "priceUsd": "0.40"
         },
-        "prev_hash": "f6deaa4132df8f3b16099111e29d58e45cdbd906dc800a84ca7daa1a8ec5ccae",
+        "prev_hash": "[redacted]",
         "hash": "8b4c7b71c12ff1badc676d5f842bda371f245d2dcaa0da20d111a109c1db06eb",
         "created_at": "2026-11-26T18:21:50.124Z",
         "cost_center": null,
@@ -1786,7 +1786,7 @@
           "network": "base-sepolia",
           "priceUsd": "0.40"
         },
-        "prev_hash": "f2f5915128fa619663d08565611832e00593b1fd8b3e59c1967bee54b6ede0af",
+        "prev_hash": "[redacted]",
         "hash": "30c5fc4c7825612d625b67574642aaa116c53c2fb84b00bc2b6b4582763a33ad",
         "created_at": "2026-11-26T18:21:56.825Z",
         "cost_center": null,
@@ -1807,7 +1807,7 @@
           "network": "base-sepolia",
           "priceUsd": "0.40"
         },
-        "prev_hash": "b914016c500e2ad1a0529527dd9c1abde1192a6659c664e41b427602f50eedc4",
+        "prev_hash": "[redacted]",
         "hash": "f2f5915128fa619663d08565611832e00593b1fd8b3e59c1967bee54b6ede0af",
         "created_at": "2026-11-26T18:21:56.087Z",
         "cost_center": null,
@@ -1831,7 +1831,7 @@
           "merchant": "x402://llm-tokens",
           "amountUsd": "1.75"
         },
-        "prev_hash": "fd05c30ab27f3d6d1c9ceb6d44c62eb9f0422e452cadf5a52f52d19990c75926",
+        "prev_hash": "[redacted]",
         "hash": "ff544c645b4c1f767c89d015f2bc60e5d50630ba85df52f7011a68b03a3974e9",
         "created_at": "2026-06-29T09:25:17.784Z",
         "cost_center": "Engineering",
@@ -1855,7 +1855,7 @@
           "merchant": "x402://llm-tokens",
           "amountUsd": "4.50"
         },
-        "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "prev_hash": "[redacted]",
         "hash": "feab4d87721c83b7447b7895ccbbdc254ac33a34c287ff7faeb4c473e903eb71",
         "created_at": "2026-06-29T09:24:52.099Z",
         "cost_center": "Feature: Search",
@@ -1879,7 +1879,7 @@
           "merchant": "x402://llm-tokens",
           "amountUsd": "6.80"
         },
-        "prev_hash": "aedcaf9279cce92e78be47d28307b6d7df2fda90e25f76bb08f555c56e9bdacd",
+        "prev_hash": "[redacted]",
         "hash": "a5351a29d2fb4df828313a980586121c7ffb924b4765a7ed841bce9c57155a7f",
         "created_at": "2026-06-29T09:24:59.433Z",
         "cost_center": "Feature: Billing",
@@ -1888,67 +1888,67 @@
     ],
     "idempotency_keys": [
       {
-        "key": "stub-0bfb7f8a-f6e2-42cb-80a9-bc49fc244559",
+        "key": "[redacted]",
         "transaction_id": "1c1e87d5-b3b8-45d0-9c2a-5fb82cc4bca0",
         "created_at": "2026-11-26T18:21:57.156Z"
       },
       {
-        "key": "stub-11e68179-5291-49f7-aaaa-c7c941e82ab1",
+        "key": "[redacted]",
         "transaction_id": "4b3bd638-2702-47a2-8c46-3d168bf905f2",
         "created_at": "2026-11-26T18:21:53.251Z"
       },
       {
-        "key": "stub-185b8a1a-f9a6-4c9f-944f-52a5db3daa11",
+        "key": "[redacted]",
         "transaction_id": "221a0fe6-7842-4109-8bd1-71f4d3c0a242",
         "created_at": "2026-11-26T18:21:49.731Z"
       },
       {
-        "key": "stub-343cbfce-ec20-4145-900f-918b067047cd",
+        "key": "[redacted]",
         "transaction_id": "285a2547-be7b-4792-b72b-475aaeafb07e",
         "created_at": "2026-11-26T18:21:47.904Z"
       },
       {
-        "key": "stub-5b5140e7-72cb-49ad-8452-b45c613ace00",
+        "key": "[redacted]",
         "transaction_id": "f1b4f590-ab62-48ad-b98b-0fd8fd00b8fc",
         "created_at": "2026-11-26T18:21:51.797Z"
       },
       {
-        "key": "stub-76ff37ca-fce2-4726-bfe0-410f81e31085",
+        "key": "[redacted]",
         "transaction_id": "583d724e-1db7-4a42-ba4b-ad75d4eb492e",
         "created_at": "2026-11-26T18:21:56.447Z"
       },
       {
-        "key": "stub-925b165d-1ed2-4708-bfd0-eed642bffca0",
+        "key": "[redacted]",
         "transaction_id": "04c6fdda-fb96-4f0d-a221-9fe5b17d4a39",
         "created_at": "2026-11-26T18:21:51.156Z"
       },
       {
-        "key": "stub-93477e0b-9394-4531-b7d9-b70bd06fbaec",
+        "key": "[redacted]",
         "transaction_id": "4bacb2d8-3fea-4e75-9208-e51424f8983a",
         "created_at": "2026-11-26T17:22:37.762Z"
       },
       {
-        "key": "stub-a17bc903-d00f-4bf2-a10d-1064fb6b937c",
+        "key": "[redacted]",
         "transaction_id": "e1cf343d-c197-4aca-a99a-5067c28cd09c",
         "created_at": "2026-11-26T18:21:54.639Z"
       },
       {
-        "key": "stub-aae5312f-c5a7-4ddd-9078-7adf0c19bdd7",
+        "key": "[redacted]",
         "transaction_id": "eb23a1f9-73ef-480d-8566-b7db626c0448",
         "created_at": "2026-11-26T18:21:52.603Z"
       },
       {
-        "key": "stub-b1bdf25d-2694-499e-adce-82ddc8e9f8e4",
+        "key": "[redacted]",
         "transaction_id": "1d78cf75-3f9c-4783-807c-89d45e5c4e8d",
         "created_at": "2026-11-26T18:21:53.979Z"
       },
       {
-        "key": "stub-d04ebbb5-63f7-4c19-b68f-a2c3e69e1080",
+        "key": "[redacted]",
         "transaction_id": "4d6b45a7-338e-4f51-adfb-fadf2360dc35",
         "created_at": "2026-11-26T18:21:48.684Z"
       },
       {
-        "key": "stub-fb3c1e00-6a89-44a9-b03c-f1119d9d9b30",
+        "key": "[redacted]",
         "transaction_id": "567b1d34-f709-4a90-984a-22c117644ceb",
         "created_at": "2026-11-26T18:21:50.443Z"
       }
