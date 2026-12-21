@@ -2132,7 +2132,7 @@
     ],
     "query_cache": [
       {
-        "cache_key": "1978d17021207307d2aebf4617d9807f48471f8675de9039786a9728edc6969d",
+        "cache_key": "[redacted]",
         "question": "How much did Marketing's agents spend on data APIs?",
         "payload": {
           "rows": [
@@ -2162,7 +2162,7 @@
         "created_at": "2026-06-29T08:20:39.413Z"
       },
       {
-        "cache_key": "75e955aaafe34a0cf54a60769113e30e8eb8fce7a386752be9684711e5934e5f",
+        "cache_key": "[redacted]",
         "question": "Which agent spent the most?",
         "payload": {
           "rows": [
